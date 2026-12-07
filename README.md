@@ -115,6 +115,30 @@ are timing responses in seconds per unit metric amplitude; dividing the path
 difference by the round-trip light time gives the dimensionless strain
 response.
 
+<a id="michelson-frequency-response"></a>
+
+### Response versus frequency
+
+![Cross-polarization Michelson response versus frequency, approaching 0.5 at low frequency and showing finite-arm interference at higher frequencies](docs/assets/michelson-frequency-response.png)
+
+For the same frozen, perpendicular 2.5 × 10⁹ m arms and sky direction
+(`theta = pi/3`, `phi = pi/4`), the dimensionless cross-polarization response
+approaches 0.5 in magnitude at low frequency. Light-travel-time phase differences
+produce the frequency dependence and minima. The plus response vanishes by
+symmetry for this geometry and polarization basis. This is a response to unit
+metric amplitude, not a noise or sensitivity curve.
+
+Regenerate the figure with the [runnable example](examples/michelson_frequency_response.py),
+using the environment created above:
+
+```bash
+uv add --project ../jax-gw-demo matplotlib
+uv run --project ../jax-gw-demo examples/michelson_frequency_response.py
+# Optional: save the full complex responses alongside a custom figure.
+uv run --project ../jax-gw-demo examples/michelson_frequency_response.py \
+  --output /tmp/michelson-response.png --csv /tmp/michelson-response.csv
+```
+
 The public notebooks provide worked exploration of
 [detector orbits](orbits.ipynb) and [signal projection](signal.ipynb). For the
 implementation and docstrings, inspect the source modules for
