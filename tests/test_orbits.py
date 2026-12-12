@@ -1,4 +1,5 @@
 import jax.numpy as jnp
+import numpy as np
 
 from jax_gw.detector.orbits import (
     create_cartwheel_orbit,
@@ -80,6 +81,38 @@ def test_earthbound_ifo_pipeline_arm_lengths():
     distances_02 = distances_02 * km_in_AU
     assert jnp.allclose(distances_01, L_arm, rtol=1e-3)
     assert jnp.allclose(distances_02, L_arm, rtol=1e-3)
+
+
+@pytest.mark.parametrize(
+    "day, signed_angle_deg",
+    [
+        (0.0, 0.0),
+        (0.25, -90.246403072022),
+        (1.0, -0.985612288088),
+        (7.0, -6.899286016613),
+        (30.0, -29.568368642628),
+    ],
+)
+def test_earthbound_sidereal_orientation(day, signed_angle_deg):
+    # Reference angles from erfa.era00(2451545.0, day) relative to day zero,
+    # signed for equatorial_timeshift. A single time sample also checks the origin.
+    year = day / 365.25
+    orbits = np.asarray(earthbound_ifo_pipeline(0.0, 0.0, jnp.array([year]), 1.0, 4.0))
+    site, x_mirror, y_mirror = orbits[:, :, 0]
+    center = np.array([np.cos(2 * np.pi * year), np.sin(2 * np.pi * year), 0.0])
+    km_per_au = 149_597_871.0
+    actual_km = km_per_au * np.array([site - center, x_mirror - site, y_mirror - site])
+
+    # At Greenwich on the equator, local up starts along +x, east along
+    # tilted +y, and north along the fixed spin axis.
+    angle, tilt = np.deg2rad([signed_angle_deg, 23.44])
+    c, s = np.cos(angle), np.sin(angle)
+    up = np.array([c, s * np.cos(tilt), -s * np.sin(tilt)])
+    east = np.array([-s, c * np.cos(tilt), -c * np.sin(tilt)])
+    north = np.array([0.0, np.sin(tilt), np.cos(tilt)])
+    expected_km = np.array([6371.0 * up, 4.0 * east, 4.0 * north])
+    # Allow for subtraction of two heliocentric positions near 1 AU.
+    np.testing.assert_allclose(actual_km, expected_km, rtol=0, atol=1e-7)
 
 
 def test_earthbound_ifo_pipeline_orbit_AU():

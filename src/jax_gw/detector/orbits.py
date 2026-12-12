@@ -504,7 +504,8 @@ def earthbound_ifo_pipeline(
     lon : float
         Earth longitude in radians. Zero is the Greenwich meridian, positive is East.
     times : jnp.array
-        Times at which to evaluate the orbit in years.
+        Elapsed Julian years of 365.25 days. The spin treats each elapsed day
+        as a uniform UT1 day, with zero hour angle at time zero.
     r : float
         Radius of the orbit in AU.
     L_arm : float
@@ -520,7 +521,8 @@ def earthbound_ifo_pipeline(
         Orbits of the N=3 points defining the interferometer. Dimensions: (N, 3, len(times)).
     """
     FREQ_CENTER_ORBIT = 1  # in 1/year
-    FREQ_ROTATION = 365.25  # in 1/year
+    # IAU 2000 Earth Rotation Angle rate in turns/UT1 day, converted to turns/Julian year.
+    FREQ_ROTATION = 1.00273781191135448 * 365.25
     r_orbital = create_circular_orbit_xy(r, FREQ_CENTER_ORBIT, times)
 
     # calculate x, y, z coordinates of detector with respect to the guiding center
