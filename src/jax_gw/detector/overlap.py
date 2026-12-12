@@ -48,9 +48,13 @@ def unpolarized_auto_overlap(michelson: ArrayLike) -> Array:
 def overlap_angular_noise_ell(
     overlap_lm, noise_psd_f, ell_array, freqs, f_ref, spectral_index, t_obs
 ):
+    """Estimate angular noise power with stationary noise and a fixed response.
+
+    For `freqs` and `f_ref` in Hz, `t_obs` is the live time in seconds.
+    The first snapshot supplies the harmonic power for the entire exposure.
+    This approximation omits time variations in that power.
+    """
     spectral_shape = jnp.power(freqs / f_ref, spectral_index)
-    # TODO: using just t=0 for now, and approximating
-    # the temporal integration. This should be fixed.
     overlap_init = overlap_lm[0]
     # sum the square complex norm over m (axis=-1)
     overlap_sq_init = jnp.sum(overlap_init * jnp.conj(overlap_init), axis=-1)
