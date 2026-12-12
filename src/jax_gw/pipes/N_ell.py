@@ -35,7 +35,20 @@ def get_N_ell_BBO(
     l_max=10,
     t_obs=3.16e-5,
     spectral_indices=[-2.3, 0, -3],
+    *,
+    exposure_seconds: float = 4.0,
 ):
+    """Return BBO angular noise power for each spectral index and multipole.
+
+    `N_times` counts orbital snapshots and `t_obs` spans their times in years.
+    The stationary approximation uses the first snapshot for the response.
+    `exposure_seconds` is the positive live time multiplying the frequency
+    integral in Hz. The default preserves the original four-second result.
+    For four Julian years, pass `exposure_seconds=4 * 365.25 * 86400`.
+    """
+    if not 0 < exposure_seconds < float("inf"):
+        raise ValueError("exposure_seconds must be finite and positive")
+
     f_min = 1e-2
     f_max = 1e1
     L_target = 0.05
@@ -53,7 +66,6 @@ def get_N_ell_BBO(
     f_ref = 1e-1
     delta_x_sq = 2e-34  # m^2/Hz
     delta_a_sq = 9e-34
-    t_obs_noise = 4.0
 
     times = jnp.linspace(0, t_obs, N_times)
     freqs = jnp.logspace(jnp.log10(f_min), jnp.log10(f_max), N_freqs)
@@ -119,9 +131,9 @@ def get_N_ell_BBO(
             freqs,
             f_ref,
             spectral_index=spectral_index,
-            t_obs=t_obs_noise,
+            t_obs=exposure_seconds,
         )
-        BBO_N_ell_alphas = BBO_N_ell_alphas.at[idx].set(BBO_N_ell_alpha)
+        BBO_N_ell_alphas = BBO_N_ell_alphas.at[idx].set(BBO_N_ell_alpha.real)
 
     return BBO_N_ell_alphas
 
