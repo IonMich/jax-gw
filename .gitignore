@@ -4,5 +4,7 @@ __pycache__/
 
 *.egg-info/
 .coverage
+work/
+verification/.venv/
 src/jax_gw/data/*
 src/jax_gw/output/*

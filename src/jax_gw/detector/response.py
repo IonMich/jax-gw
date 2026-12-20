@@ -1,3 +1,6 @@
+from math import isqrt
+from typing import NamedTuple
+
 import jax
 from jax import Array
 from jax.typing import ArrayLike
@@ -14,6 +17,42 @@ from jax_gw.detector.orbits import (
 )
 
 C_IN_AU_PER_S = 0.0020039888
+
+
+class ResponseGeometry(NamedTuple):
+    """Array-only JAX pytree for a frozen constellation at each sample time.
+
+    Arms and receiver positions have shape (N_pair, N_times, 3), in AU;
+    arm lengths have shape (N_pair, N_times). No self-links are included.
+    Prepare once when positions are fixed. To differentiate geometry, prepare
+    inside the transformed function so these arrays retain their derivatives.
+    Nonzero link lengths and consistent floating dtypes are required.
+    """
+
+    arms: Array
+    arm_lengths: Array
+    receiver_positions: Array
+
+
+def prepare_response_geometry(orbits: ArrayLike) -> ResponseGeometry:
+    """Prepare links from (N_nodes, 3, N_times) positions without host copies.
+
+    Use float64 for AU-scale positions with kilometre-scale separations. The
+    caller must enable JAX x64 before constructing such positions; casting
+    already rounded float32 positions cannot recover lost arm geometry.
+    """
+    orbits = jnp.asarray(orbits)
+    if (
+        orbits.ndim != 3
+        or orbits.shape[1] != 3
+        or orbits.shape[0] < 2
+        or orbits.shape[2] < 1
+    ):
+        raise ValueError("orbits must have shape (N_nodes >= 2, 3, N_times >= 1)")
+    arms = flatten_pairs(get_separations(orbits))
+    return ResponseGeometry(
+        arms, get_arm_lengths(arms), flatten_pairs(get_receiver_positions(orbits))
+    )
 
 
 def antenna_pattern(
@@ -148,18 +187,26 @@ def response_pipe(
     freqs,
     sky_basis,
 ):
-    """Calculate the response function for a given source direction."""
+    """Timing response for all directed links, with dynamic orbit geometry.
+
+    Returns response (N_pair, N_times, N_sky, N_freq, 2) and antenna patterns
+    (N_sky, N_pair, N_times, 2). JIT the complete response/observable function
+    at the caller boundary; array shapes define compilation specializations.
+    """
+    return response_from_geometry(prepare_response_geometry(orbits), freqs, sky_basis)
+
+
+def response_from_geometry(geometry: ResponseGeometry, freqs, sky_basis):
+    """Evaluate links using prepared array geometry and dynamic frequency/sky.
+
+    This pure function is compatible with jit, grad and vmap. Geometry remains
+    an ordinary pytree of array arguments, never a static hashable object.
+    """
     k_hat, u_hat, v_hat = sky_basis
-    separations = get_separations(orbits)
-
-    receiver_orbits = get_receiver_positions(orbits)
-    receiver_positions = flatten_pairs(receiver_orbits)
-
-    arms = flatten_pairs(separations)
-    arm_lengths = get_arm_lengths(arms)
+    arms, arm_lengths, receiver_positions = geometry
     arm_directions = arms / arm_lengths[..., None]
 
-    full_transfer = jitted_vmapped_transfer_function(k_hat, freqs, arms)
+    full_transfer = vmapped_transfer_function(k_hat, freqs, arms)
     antennae = sky_vmapped_antenna_pattern(u_hat, v_hat, arm_directions)
 
     response = response_function(
@@ -198,7 +245,10 @@ def get_path_response(
     Parameters
     ----------
     paths : ArrayLike
-        Spacecraft indices for photon paths in shape (N_paths, N_depth).
+        Integer node labels in shape (N_paths, N_depth), ordered from final
+        receiver back to original emitter (lookback order). For a chronological
+        emission-to-reception path, reverse the last axis before this call.
+        Adjacent labels must differ and lie in [0, N_nodes).
     freqs : ArrayLike
         Frequencies of the gravitational wave in shape (N_freq,).
     arm_lengths : ArrayLike
@@ -211,17 +261,24 @@ def get_path_response(
     jnp.array
         Response function for the given source direction
     """
+    paths = jnp.asarray(paths)
+    if paths.ndim != 2 or paths.shape[0] < 1 or paths.shape[1] < 2:
+        raise ValueError("paths must have shape (N_paths >= 1, N_depth >= 2)")
+    if not jnp.issubdtype(paths.dtype, jnp.integer):
+        raise ValueError("path node labels must be integers")
     indices = path_from_indices(paths)
     N_pair = response.shape[0]
     # N_pair = N * (N - 1), thus
-    N = round(jnp.sqrt(N_pair + 1 / 4) + 1 / 2)
-
-    flat_indices = jnp.apply_along_axis(
-        lambda indices: flat_index(*indices, N),
-        axis=-1,
-        arr=indices,
+    N = (1 + isqrt(1 + 4 * N_pair)) // 2
+    if N * (N - 1) != N_pair:
+        raise ValueError("response pair axis must have N_nodes * (N_nodes - 1) links")
+    flat_indices = flat_index(indices[..., 0], indices[..., 1], N)
+    valid_path = jnp.all((paths >= 0) & (paths < N), axis=-1) & jnp.all(
+        paths[:, 1:] != paths[:, :-1], axis=-1
     )
-    # print(flat_indices)
+    # Value checks cannot raise Python exceptions under jit. Mask invalid paths
+    # below; validate_detector_inputs provides explanatory host-side errors.
+    flat_indices = jnp.clip(flat_indices, 0, N_pair - 1)
 
     cumul_path_separations = get_cumulative_path_separations(flat_indices, arm_lengths)
     # remove the last element of each path, as it does not appear in emitter phases
@@ -237,6 +294,12 @@ def get_path_response(
     path_responses = jnp.einsum(
         "ijkl,kljmin->kjmin", cumul_path_exp, response[flat_indices]
     )
+    path_responses = jnp.where(
+        valid_path[:, None, None, None, None], path_responses, jnp.nan
+    )
+    cumul_path_separations = jnp.where(
+        valid_path[None, :, None], cumul_path_separations, jnp.nan
+    )
 
     return path_responses, cumul_path_separations
 
@@ -251,6 +314,11 @@ def get_differential_strain_response(
     of equal cumulative length, i.e.
 
     `R_{diff} = (R[path_idx_1] - R[path_idx_2]) / ( L_tot / c)`
+
+    Equal total lengths are a caller precondition. Validate external inputs
+    using validate_detector_inputs(..., require_equal_pairs=True). The mean
+    length below tolerates numerical rounding; it does not make unequal paths
+    a physically equal-arm Michelson observable.
 
     Parameters
     ----------
@@ -293,6 +361,9 @@ def get_pairwise_differential_strain_response(
 
     where `path_idx_1` and `path_idx_2` are even and odd successive indices.
 
+    Equal total lengths within each pair are a caller precondition; use
+    validate_detector_inputs(..., require_equal_pairs=True) at the input boundary.
+
     Parameters
     ----------
     path_response : ArrayLike
@@ -305,6 +376,12 @@ def get_pairwise_differential_strain_response(
     jnp.array
         Michelson strain response for all successive photon pairs.
     """
+    if path_response.shape[0] < 2 or path_response.shape[0] % 2:
+        raise ValueError("differential response requires an even number of paths")
+    if cumul_path_separations.shape[1] != path_response.shape[0]:
+        raise ValueError(
+            "path response and cumulative lengths must have matching path axes"
+        )
     total_length_cw = cumul_path_separations[:, ::2, -1]
     total_length_ccw = cumul_path_separations[:, 1::2, -1]
     total_length = 0.5 * (total_length_cw + total_length_ccw)
