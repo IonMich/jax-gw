@@ -122,13 +122,13 @@ def get_intermediate_grids(k_vec, x_full, k_sparse):
     r"""Generate grids that do not require the cosmology.
 
     Args:
-        k_vec (ndarray): 1D wavenumber array for  the non-rectangular grid
+        k_vec (ndarray): 1D wavenumber array in Mpc^-1 for the non-rectangular grid
         x_full (ndarray): The full 1D array of x values where $$x=k*\chi$$.
-        k_sparse (ndarray): 1D wavenumber array for the sparse grid.
+        k_sparse (ndarray): 1D wavenumber array in Mpc^-1 for the sparse grid.
 
     Returns:
         dict: A dictionary containing intermidate grids:
-               - chi_grid: 2D grid for the comoving distance,
+               - chi_grid: 2D grid for the comoving distance in Mpc,
                            defined such that `chi_grid[i,j] = x[i]/k[j]`
                - k_mid: 1D array at the midpoints of k_sparse.
                         Generated to evaluate there quantities of the
@@ -169,16 +169,18 @@ def rho_crit(cosmo):
     Returns:
         float: Critical density at present time in erg/cm^3
     """
-    HubbleInvMpcNow = cosmo.h * 100 * constants["metersToMpc"] / constants["cMpcInvSec"]
-    conversions = (
-        constants["metersToMpc"] ** 2 / constants["metersTocm"] ** 3
-    ) * constants["JoulestoErg"]
+    # H0 = 100*h km/s/Mpc. Convert km to m before using SI G and c.
+    # A direct SI calculation also avoids mixing rounded c_Mpc with c_SI.
+    hubble_per_second = cosmo.h * 100_000.0 * constants["metersToMpc"]
+    joules_per_m3_to_ergs_per_cm3 = (
+        constants["JoulestoErg"] / constants["metersTocm"] ** 3
+    )
     rhoCritical = (
-        conversions
-        * 3.0
-        * HubbleInvMpcNow**2
-        * constants["speedOfLightC"] ** 4
+        3.0
+        * hubble_per_second**2
+        * constants["speedOfLightC"] ** 2
         / (8.0 * np.pi * constants["gravityConstantG"])
+        * joules_per_m3_to_ergs_per_cm3
     )
     return rhoCritical
 
@@ -211,26 +213,21 @@ def rho_crit(cosmo):
 
 
 def chi_from_z(cosmo, z_vec):
-    """Calculates the comoving distance in Mpc for a given redshift
+    """Comoving distance in physical Mpc for nonnegative redshift.
 
-    Args:
-        cosmo (Class): An instance of the computed cosmology
-
-    Returns:
-        float: Comoving distance in Mpc
+    jax-cosmo accepts scale factor and returns Mpc/h. Require positive cosmo.h;
+    preserve the library output shape and its background-table behavior.
     """
-    chi = jc.background.radial_comoving_distance(cosmo, 1.0 / (1.0 + z_vec))
-    return chi
+    scale_factor = 1.0 / (1.0 + np.asarray(z_vec))
+    chi_mpc_over_h = jc.background.radial_comoving_distance(cosmo, scale_factor)
+    return chi_mpc_over_h / cosmo.h
 
 
 def z_from_chi(cosmo, chi_vec):
-    """Calculates the comoving distance in Mpc for a given redshift
+    """Redshift interpolated from physical comoving distance in Mpc.
 
-    Args:
-        cosmo (Class): An instance of the computed cosmology
-
-    Returns:
-        float: Comoving distance in Mpc
+    Queries must lie within the existing table's redshift range [0, 10].
+    This retains the original interpolation grid and approximation.
     """
     # create an array of z values to interpolate
     z = np.linspace(0, 10, 1000)
@@ -303,42 +300,34 @@ def Kernel_A_of_z_and_f_gauss(z_vec, f, A1, z_mean, z_sigma):
 
 
 def get_deltaM_array(cosmo, k_vec, z_vec, nonlinear="Halofit"):
-    """Returns a 2D array containing the matter
-    overdensities as a function of k and z.s
-    First index corresponds to k, second index to z
-    This is used both to generate the data and to
-    run the likelihood.
+    """Return sqrt(P) in Mpc^(3/2), with axes (k, redshift).
 
-    Args:
-        cosmo (Class): An instance of the computed cosmology
-        k_vec (ndarray): Wavenumber vector at which delta_M is computed
-        z_vec (ndarray): Redshift vector at which delta_M is computed
-        nonlinear (str, optional): Request non-linear Pk if "Halofit".
-                                   Defaults to "Halofit".
+    k_vec is a nonempty vector in physical Mpc^-1; z_vec is a nonempty
+    nonnegative redshift vector. Scalars are treated as one-element vectors.
+    Require positive cosmo.h and wavenumbers within the library model's domain.
 
-    Returns:
-        ndarray: 2D array of delta_M values. Size (len(k_vec), len(z_vec))
+    jax-cosmo accepts k in h/Mpc and scale factor a, returning P in (Mpc/h)^3.
+    Convert both inputs and output at this boundary. The default "Halofit"
+    branch and existing linear fallback are retained. Singleton axes are
+    restored after the library's squeeze, preserving the public (K,Z) shape.
     """
-    isnonlinear = True if nonlinear == "Halofit" else False
-
-    # matterPk = cosmo.get_pk_array(k_vec, z_vec,
-    #                               len(k_vec), len(z_vec),
-    #                               nonlinear=isnonlinear)
-
-    # when reshaping, "F" means to read / write the elements using Fortran-like
-    # index order, with the first index changing fastest, and the last index
-    # changing slowest. CLASS returns Pk as a 1D array with k (the first index)
-    # running faster.
-    # matterPk = np.reshape(matterPk, (len(k_vec),-1), 'F')
-    k_vec = k_vec.reshape(-1, 1)
-    z_vec = z_vec.T
-    if isnonlinear:
-        matterPk = nonlinear_matter_power(cosmo, k_vec, z_vec)
+    k_vec, z_vec = np.atleast_1d(k_vec), np.atleast_1d(z_vec)
+    if k_vec.ndim != 1 or z_vec.ndim != 1 or not k_vec.size or not z_vec.size:
+        raise ValueError("k_vec and z_vec must be nonempty one-dimensional vectors")
+    k_h_per_mpc = k_vec / cosmo.h
+    # Halofit squeezes its intermediate linear power. With one epoch, a
+    # (K,1) k array would combine with that (K,) power to produce (K,K).
+    # Use the library's vector-k/single-epoch path; retain columns for Z>1.
+    if z_vec.size > 1:
+        k_h_per_mpc = k_h_per_mpc[:, None]
+    scale_factor = 1.0 / (1.0 + z_vec)
+    if nonlinear == "Halofit":
+        matterPk = nonlinear_matter_power(cosmo, k_h_per_mpc, scale_factor)
     else:
-        matterPk = linear_matter_power(cosmo, k_vec, z_vec)
+        matterPk = linear_matter_power(cosmo, k_h_per_mpc, scale_factor)
 
-    deltaM = np.sqrt(matterPk)
-    return deltaM
+    power_mpc3 = np.asarray(matterPk).reshape(k_vec.size, z_vec.size) / cosmo.h**3
+    return np.sqrt(power_mpc3)
 
 
 def get_cosmo_eff(cosmo, z_sparse, intermediate_grids, args, nonlinear):
@@ -704,34 +693,52 @@ def simps_coeffs(h, h_idxp1):
 
 
 def integrate_vec(integrand, steps):
-    r"""Works for (k,x,ell) over chi and (k,ell) over k integrands
-    Examples of steps:
-    k_steps = np.diff(k_vec)
-    chi_step = np.diff(chi_grid_unfiltered, axis=1)
+    r"""Integrate (..., samples, channels) over the penultimate axis.
 
+    ``steps`` holds finite positive adjacent spacings, with its batch axes
+    broadcastable to the integrand batch axes. At least two samples are needed.
+    Paired irregular Simpson panels cover an even number of intervals. For an
+    odd number of intervals, integrate the last three-point interpolating
+    quadratic over the final interval only. Two samples use the trapezoid.
+
+    Examples: steps=np.diff(k_vec) for (k,ell), or
+    steps=np.diff(chi_grid,axis=1) for (k,x,ell). Shape branches are static under
+    JIT; values and their derivatives stay in JAX. No interval is discarded.
     """
-    dims = len(integrand.shape)
-    steps_idxp0 = steps[..., 0::2]
-    steps_idxp1 = steps[..., 1::2]
-    # if odd number of subintervals, remove last interval
-    # better would be to handle differently the last few intervals.
-    if steps_idxp0.size > steps_idxp1.size:
-        steps_idxp0 = steps_idxp0[..., :-1]
+    integrand, steps = np.asarray(integrand), np.asarray(steps)
+    if integrand.ndim < 2 or integrand.shape[-2] < 2:
+        raise ValueError("integrand needs at least two samples on its penultimate axis")
+    n_samples = integrand.shape[-2]
+    if steps.ndim < 1 or steps.shape[-1] != n_samples - 1:
+        raise ValueError("steps must contain one spacing between each pair of samples")
+    if (
+        np.broadcast_shapes(steps.shape[:-1], integrand.shape[:-2])
+        != integrand.shape[:-2]
+    ):
+        raise ValueError("step batch axes must broadcast to integrand batch axes")
+    if n_samples == 2:
+        return 0.5 * steps[..., 0, None] * (integrand[..., 0, :] + integrand[..., 1, :])
+
+    paired_intervals = 2 * ((n_samples - 1) // 2)
+    steps_idxp0 = steps[..., :paired_intervals:2]
+    steps_idxp1 = steps[..., 1:paired_intervals:2]
     alpha, beta, eta = simps_coeffs(steps_idxp0, steps_idxp1)
-    integrand_idxp0 = integrand[..., 0:-1:2, :]
-    integrand_idxp1 = integrand[..., 1::2, :]
-    integrand_idxp2 = integrand[..., 2::2, :]
-    if integrand_idxp0.size > integrand_idxp2.size:
-        integrand_idxp0 = integrand_idxp0[..., :-1, :]
-    if integrand_idxp1.size > integrand_idxp2.size:
-        integrand_idxp1 = integrand_idxp1[..., :-1, :]
-    axis = dims - 2
     integral = np.sum(
-        alpha[..., None] * integrand_idxp2
-        + beta[..., None] * integrand_idxp1
-        + eta[..., None] * integrand_idxp0,
-        axis=axis,
+        alpha[..., None] * integrand[..., 2 : paired_intervals + 1 : 2, :]
+        + beta[..., None] * integrand[..., 1:paired_intervals:2, :]
+        + eta[..., None] * integrand[..., : paired_intervals - 1 : 2, :],
+        axis=-2,
     )
+    if n_samples % 2 == 0:
+        h0, h1 = steps[..., -2], steps[..., -1]
+        tail_left = -(h1**3) / (6 * h0 * (h0 + h1))
+        tail_middle = h1 * (h1 + 3 * h0) / (6 * h0)
+        tail_right = h1 * (2 * h1 + 3 * h0) / (6 * (h0 + h1))
+        integral = integral + (
+            tail_left[..., None] * integrand[..., -3, :]
+            + tail_middle[..., None] * integrand[..., -2, :]
+            + tail_right[..., None] * integrand[..., -1, :]
+        )
     return integral
 
 
@@ -1250,8 +1257,10 @@ def parser_with_arguments():
     )  # 0.01356 Corresponds to r_min = 60 Mpc
     parser.add_argument("--z_max", type=float, default=7.0, help="Maximum redshift")
 
-    parser.add_argument("--k_min", type=float, default=1.0e-4, help="Minimum k")
-    parser.add_argument("--k_max", type=float, default=60.0, help="Maximum k")
+    parser.add_argument(
+        "--k_min", type=float, default=1.0e-4, help="Minimum k in Mpc^-1"
+    )
+    parser.add_argument("--k_max", type=float, default=60.0, help="Maximum k in Mpc^-1")
     parser.add_argument(
         "--k_density",
         type=int,
