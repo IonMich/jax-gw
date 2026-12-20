@@ -1,10 +1,8 @@
+import jax
 import jax.numpy as jnp
 
 from jax_gw.detector.orbits import (
     create_cartwheel_orbit,
-    get_separations,
-    get_arm_lengths,
-    flatten_pairs,
 )
 
 from jax_gw.detector.pixel import (
@@ -16,7 +14,8 @@ from jax_gw.detector.pixel import (
 
 from jax_gw.detector.response import (
     create_cyclic_permutation_paths,
-    response_pipe,
+    prepare_response_geometry,
+    response_from_geometry,
     get_path_response,
     get_pairwise_differential_strain_response,
 )
@@ -34,21 +33,21 @@ def get_N_ell_BBO(
     N_phi=40,
     l_max=10,
     t_obs=3.16e-5,
-    spectral_indices=[-2.3, 0, -3],
+    spectral_indices=(-2.3, 0, -3),
     *,
     exposure_seconds: float = 4.0,
 ):
     """Return BBO angular noise power for each spectral index and multipole.
 
-    `N_times` counts orbital snapshots and `t_obs` spans their times in years.
-    The stationary approximation uses the first snapshot for the response.
-    `exposure_seconds` is the positive live time multiplying the frequency
-    integral in Hz. The default preserves the original four-second result.
-    For four Julian years, pass `exposure_seconds=4 * 365.25 * 86400`.
+    Grid counts and l_max must be static under jit. `N_times` counts orbital
+    snapshots and `t_obs` spans their times in years. `exposure_seconds` is the
+    positive live time multiplying the frequency integral in Hz (default 4.0 s;
+    for four Julian years pass `4 * 365.25 * 86400`). `t_obs` and
+    `spectral_indices` may be traced arrays. This stationary approximation uses
+    the first snapshot for the response.
     """
     if not 0 < exposure_seconds < float("inf"):
         raise ValueError("exposure_seconds must be finite and positive")
-
     f_min = 1e-2
     f_max = 1e1
     L_target = 0.05
@@ -74,7 +73,7 @@ def get_N_ell_BBO(
 
     delta_phi = 2 * jnp.pi / N_phi
     ecl_thetas_reduced = jnp.linspace(1 / N_theta, jnp.pi - 1 / N_theta, N_theta)
-    ecl_phis_reduced = jnp.arange(0, 2 * jnp.pi, delta_phi)[:N_phi]
+    ecl_phis_reduced = jnp.arange(N_phi) * delta_phi
     # print(max(ecl_phis_reduced), min(ecl_phis_reduced))
 
     flat_to_m_sky = flat_to_matrix_sky_indices(N_theta, N_phi)
@@ -83,7 +82,6 @@ def get_N_ell_BBO(
     sky_basis = get_directional_basis(ecl_thetas, ecl_phis)
     timeshifts = [0, jnp.pi]
     ecc = L_target / (AU_per_billion_meters * 2 * jnp.sqrt(3) * R_target)
-    ecc = ecc.item()
     paths_triplet = create_cyclic_permutation_paths(path_1, N)
     orbits_list = []
     for timeshift in timeshifts:
@@ -103,7 +101,9 @@ def get_N_ell_BBO(
     michelson_1 = michelson_responses_pixel[0][0]
     michelson_2 = michelson_responses_pixel[1][0]
     anisotropic_ORF_BBO_12 = unpolarized_cross_overlap(michelson_1, michelson_2)
-    sph_harm_values = get_sph_harm_values(l_max, ecl_thetas_reduced, ecl_phis_reduced)
+    sph_harm_values = get_sph_harm_values(
+        l_max, ecl_thetas_reduced, ecl_phis_reduced, complete=True
+    )
 
     gamma_BBO_12_lm = pixel_to_lm(
         anisotropic_ORF_BBO_12,
@@ -122,36 +122,34 @@ def get_N_ell_BBO(
 
     ell_array = jnp.arange(0, l_max + 1)
 
-    BBO_N_ell_alphas = jnp.zeros((len(spectral_indices), l_max + 1))
-    for idx, spectral_index in enumerate(spectral_indices):
-        BBO_N_ell_alpha = overlap_angular_noise_ell(
-            gamma_BBO_12_lm,
-            noise_psd_bbo,
-            ell_array,
-            freqs,
-            f_ref,
-            spectral_index=spectral_index,
-            t_obs=exposure_seconds,
+    def noise_for_index(spectral_index):
+        return jnp.real(
+            overlap_angular_noise_ell(
+                gamma_BBO_12_lm,
+                noise_psd_bbo,
+                ell_array,
+                freqs,
+                f_ref,
+                spectral_index=spectral_index,
+                t_obs=exposure_seconds,
+            )
         )
-        BBO_N_ell_alphas = BBO_N_ell_alphas.at[idx].set(BBO_N_ell_alpha.real)
 
-    return BBO_N_ell_alphas
+    return jax.vmap(noise_for_index)(jnp.asarray(spectral_indices))
 
 
 def get_michelson_triplet(orbits, freqs, sky_basis, paths_triplet):
-    separations = get_separations(orbits)
-    arms = flatten_pairs(separations)
-    arm_lengths = get_arm_lengths(arms)
+    geometry = prepare_response_geometry(orbits)
 
-    response, _ = response_pipe(
-        orbits,
+    response, _ = response_from_geometry(
+        geometry,
         freqs,
         sky_basis=sky_basis,
     )
     path_responses, cumul_path_separations = get_path_response(
         paths_triplet,
         freqs,
-        arm_lengths,
+        geometry.arm_lengths,
         response,
     )
 

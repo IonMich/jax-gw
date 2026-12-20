@@ -1,11 +1,8 @@
 import jax
 from jax import Array
 from jax.typing import ArrayLike
-from jax import config
 
 import jax.numpy as jnp
-
-config.update("jax_enable_x64", True)
 
 # in 1/yr
 FREQ_EARTH_ORBIT = 1.0
@@ -28,7 +25,8 @@ def get_vertex_angle(orbits):
     vertex_angle = jnp.arccos(
         jnp.dot(x_arm, y_arm) / (jnp.linalg.norm(x_arm) * jnp.linalg.norm(y_arm))
     )
-    return vertex_angle.item()
+    # Keep a scalar array: .item() breaks JIT and silently detaches gradients.
+    return vertex_angle
 
 
 def create_circular_orbit_xy(r: float, f_orb: float, times: ArrayLike) -> Array:
@@ -288,14 +286,8 @@ def get_separations(orbits: ArrayLike) -> Array:
     Array
         Vector separations. Dimensions: `(N_steps, N, N, 3)`.
     """
-    # calculate the vector separations
-    N_steps, N = orbits.shape[2], orbits.shape[0]
-    r = jnp.zeros((N_steps, N, N, 3))
-    for i in range(N):
-        for j in range(N):
-            r = r.at[:, i, j, :].set(jnp.transpose(orbits[i, :, :] - orbits[j, :, :]))
-
-    return r
+    positions = jnp.moveaxis(orbits, -1, 0)
+    return positions[:, :, None, :] - positions[:, None, :, :]
 
 
 def get_arm_lengths(separations: ArrayLike) -> Array:
@@ -418,17 +410,12 @@ def flat_to_matrix_indices(
     jnp.array
         Matrix of flat indices.
     """
-    # create the matrix of flat indices
-    flat_indices = jnp.zeros((N * (N - 1), 2), dtype=jnp.int32)
-
-    index_func = jax.jit(flat_index)
-    for i, j in zip(*jnp.triu_indices(N, k=1)):
-        k = index_func(i, j, N)
-        flat_indices = flat_indices.at[k, :].set(jnp.stack([i, j], axis=0))
-        k = index_func(j, i, N)
-        flat_indices = flat_indices.at[k, :].set(jnp.stack([j, i], axis=0))
-
-    return flat_indices
+    # N is topology (a static shape), not a physical parameter. Build one
+    # integer constant instead of tracing N*(N-1) scatter updates and JITs.
+    pairs = [
+        pair for i in range(N) for j in range(i + 1, N) for pair in ((i, j), (j, i))
+    ]
+    return jnp.asarray(pairs, dtype=jnp.int32).reshape(N * (N - 1), 2)
 
 
 @jax.jit
@@ -446,24 +433,25 @@ def flatten_pairs(
     Returns
     -------
     jnp.array
-        Flattened separations and receiver positions with shape (N_steps, N * (N - 1), 3).
+        Flattened separations and receiver positions with shape
+        (N * (N - 1), N_steps, 3).
     """
     N1, N2 = matrix_form.shape[1], matrix_form.shape[2]
     N = max(N1, N2)
-    # use of minimum is to avoid out of bounds error when N1 or N2 has length 1
-    vmapped_flat_index = jax.vmap(
-        lambda i, j: matrix_form[:, jnp.minimum(i, N1), jnp.minimum(j, N2), ...],
-        in_axes=(0, 0),
-        out_axes=0,
-    )
     indices = flat_to_matrix_indices(N)
-    receivers, emitters = indices[:, 0], indices[:, 1]
-    return vmapped_flat_index(receivers, emitters)
+    # Receiver/emitter arrays may have a singleton pair axis for broadcasting.
+    # Keep all gather indices in bounds instead of relying on backend clipping.
+    receivers = jnp.minimum(indices[:, 0], N1 - 1)
+    emitters = jnp.minimum(indices[:, 1], N2 - 1)
+    return jnp.moveaxis(matrix_form[:, receivers, emitters, ...], 1, 0)
 
 
 def path_from_indices(indices: ArrayLike) -> Array:
-    """Convert an array of indices of spacecraft and length N_depth+1 to a path
-    that is a 1D array of length N_depth and contains the arm index for each part of the path.
+    """Convert consecutive node labels into adjacent directed pairs.
+
+    The response API expects reception-to-emission node order, so each pair
+    is (receiver, emitter), matching r[receiver] - r[emitter]. This helper does
+    not reverse chronological paths or validate their physical meaning.
 
     Parameters
     ----------
@@ -475,8 +463,7 @@ def path_from_indices(indices: ArrayLike) -> Array:
     jnp.array
         Path that is a 1D array of length N_depth and contains the arm index for each part of the path.
     """
-    # first from (N_paths, N_depth+1,) to (N_paths, N_depth+1, 2), where the last axis contains the indices
-    # shifted by one, so that (..., i, 0) is the start and (..., i, 1) is the end of the segment i of the path
+    # Adjacent pairs: receiver first, emitter second for lookback-ordered input.
     indices = jnp.stack([indices, jnp.roll(indices, -1, axis=-1)], axis=-1)
     # remove the last row
     indices = indices[..., :-1, :]
@@ -558,16 +545,12 @@ def earthbound_ifo_pipeline(
     )
     x_arm_direction = rotation_matrix_psi @ local_east
     y_arm_direction = rotation_matrix_beta @ x_arm_direction
-    print(x_arm_direction)
-    print(y_arm_direction)
     arm_length = L_arm / r_earth_in_km
     x_arm_local_equatorial_initial = arm_length * x_arm_direction
     y_arm_local_equatorial_initial = arm_length * y_arm_direction
     # convert from equatorial to ecliptic coordinates
     x_arm_ecliptic_initial = axial_tilt(x_arm_local_equatorial_initial, +EARTH_TILT)
-    print(x_arm_ecliptic_initial)
     y_arm_ecliptic_initial = axial_tilt(y_arm_local_equatorial_initial, +EARTH_TILT)
-    print(y_arm_ecliptic_initial)
 
     # x_arm_ecliptic_initial = jnp.array([L_arm / r_earth_in_km, 0.0, 0.0])
     # y_arm_ecliptic_initial = jnp.array([0.0, L_arm / r_earth_in_km, 0.0])
@@ -577,7 +560,6 @@ def earthbound_ifo_pipeline(
     # add a rotation around this guiding center, assuming a solid body like the Earth
     AU_per_billion_meters = 149.597871
     AU_per_earth_radius = (AU_per_billion_meters * 1e9) / (r_earth_in_km * 1e3)
-    print(AU_per_earth_radius)
 
     r_detector = jnp.array(r_detector, dtype=jnp.float64)
     r_beam_splitter = r_orbital + r_detector / AU_per_earth_radius

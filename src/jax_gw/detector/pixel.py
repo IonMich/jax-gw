@@ -16,9 +16,9 @@ def get_directional_basis(ecl_theta: ArrayLike, ecl_phi: ArrayLike) -> Array:
     Parameters
     ----------
     ecl_theta : ArrayLike
-        Ecliptic latitude of the source.
+        Ecliptic colatitude of the source in radians, measured from +z.
     ecl_phi : ArrayLike
-        Ecliptic phi of the source.
+        Ecliptic longitude of the source in radians.
 
     Returns
     -------
@@ -136,7 +136,14 @@ def unflatten_sky_axis(matrix, axis: int, N_theta: int, N_phi: int) -> Array:
     return jnp.take(matrix, flat_to_matrix, axis=axis)
 
 
-def get_sph_harm_values(l_max, ecl_thetas_reduced, ecl_phis_reduced):
+def get_sph_harm_values(l_max, ecl_thetas_reduced, ecl_phis_reduced, *, complete=False):
+    """Complex harmonics, optionally retaining every signed m.
+
+    Default shape/order remains (l_max+1, l_max+1, sky), m=0..l_max.
+    With complete=True, shape is (l_max+1, 2*l_max+1, sky),
+    m=-l_max..l_max; entries with abs(m)>ell are zero. This option must
+    be static under jit. Negative m obey Y_l,-m=(-1)^m conjugate(Y_l,m).
+    """
     lpmn_l_max_jitted = jax.jit(
         lambda x: lpmn_values(l_max, l_max, x, is_normalized=True)
     )
@@ -146,6 +153,10 @@ def get_sph_harm_values(l_max, ecl_thetas_reduced, ecl_phis_reduced):
     exp_1j_m_phi = jnp.exp(1j * jnp.outer(jnp.arange(0, l_max + 1), ecl_phis_reduced))
     sph_harm_values = alp_normed[..., None] * exp_1j_m_phi[None, :, None, :]
     sph_harm_values = sph_harm_values.reshape(*sph_harm_values.shape[:-2], -1)
+    if complete:
+        m = jnp.arange(l_max, 0, -1)
+        negative = (-1.0) ** m[None, :, None] * jnp.conj(sph_harm_values[:, m, :])
+        sph_harm_values = jnp.concatenate((negative, sph_harm_values), axis=1)
     return sph_harm_values
 
 
