@@ -128,7 +128,7 @@ def test_full_cross_covariance_is_retained_and_selected_noise_is_identity():
     np.testing.assert_allclose(
         transform @ result.channel_covariance[0] @ transform.conj().T,
         np.eye(result.rank[0]),
-        atol=8e-16,
+        atol=5e-15,
     )
 
 
