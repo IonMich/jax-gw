@@ -1,0 +1,107 @@
+{
+  "source": "https://arxiv.org/pdf/1306.3865v2",
+  "source_equations": [
+    "4",
+    "6a-c",
+    "8a-g",
+    "9a-g"
+  ],
+  "arithmetic": "integer polynomial convolution and Fraction Gaussian elimination",
+  "shot_convention": "raw |G|^2; multiply by (2*pi*f*tau)^2 for paper Eq9",
+  "rank_limitation": "D=2 is an exact generic example, not a physical Fourier delay; D=+/-1 are physical special bins",
+  "checks": {
+    "S": {
+      "integer_cancellation_residual": 0,
+      "raw_shot_cosine_coefficients": [
+        [
+          36,
+          8,
+          12,
+          0
+        ],
+        [
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          -12,
+          0,
+          0
+        ],
+        [
+          96,
+          -52,
+          24,
+          0
+        ],
+        [
+          36,
+          -8,
+          12,
+          0
+        ],
+        [
+          180,
+          -24,
+          68,
+          0
+        ],
+        [
+          24,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "Y": {
+      "integer_cancellation_residual": 0,
+      "raw_shot_cosine_coefficients": [
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "exact_ranks": [
+      {
+        "delay": -1,
+        "S_rank": 4,
+        "S_and_Y_rank": 4,
+        "primitive_rank": 17,
+        "primitive_nullity": 7
+      },
+      {
+        "delay": 1,
+        "S_rank": 4,
+        "S_and_Y_rank": 4,
+        "primitive_rank": 17,
+        "primitive_nullity": 7
+      },
+      {
+        "delay": 2,
+        "S_rank": 4,
+        "S_and_Y_rank": 4,
+        "primitive_rank": 20,
+        "primitive_nullity": 4
+      }
+    ]
+  }
+}
