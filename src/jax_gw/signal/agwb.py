@@ -7,6 +7,7 @@ from jax._src.config import config
 import jax.numpy as np
 import jax_cosmo as jc
 from astropy.io import fits
+from jax.scipy.integrate import trapezoid
 from jax_cosmo.power import linear_matter_power, nonlinear_matter_power
 from jax_cosmo.scipy.interpolate import interp
 from scipy.special import spherical_jn
@@ -770,14 +771,11 @@ def compute_clustering_cl(cosmo, A_eff, b_eff, deltaM_eff, bessel_x_l, chi_grid,
 
 
 def compute_spatial_shot_noise(cosmo, A_z, chi_vec, n_G):
+    """Spatial shot-noise power with the same per-steradian kernel as clustering."""
     rho_c = rho_crit(cosmo)
     c_Mpc = constants["cMpcInvSec"]
-    # TODO: chack if trapezoidal rule is good enough
-    integral = np.trapz(
-        y=(A_z / rho_c / c_Mpc) ** 2 * 1 / chi_vec**2 * 1 / n_G, x=chi_vec
-    )
-    spatial_noise = (1 / 4 * np.pi) ** 2 * integral
-    return spatial_noise
+    kernel_per_sr = A_z / (4.0 * np.pi * rho_c * c_Mpc)
+    return trapezoid((kernel_per_sr / chi_vec) ** 2 / n_G, x=chi_vec)
 
 
 def interpolate_cl(cl, l_sparse, l_vec):
