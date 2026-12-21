@@ -6,7 +6,7 @@ Crucially, **your low-frequency intuition (that LISA practically sees only $\ell
 
 ---
 
-## Page 1 — The Big Picture: Why $\ell = 2, 4$ Intuition and the $\ell = 13$ Theorem Both Hold
+## 1. The Big Picture: Why $\ell = 2, 4$ Intuition and the $\ell = 13$ Theorem Both Hold
 
 In the **long-wavelength limit** ($x = 2\pi f\tau \ll 1$, where $\tau = L/c \approx 8.34\,\mathrm{s}$ and transfer frequency $f_* = c/(2\pi L) \approx 19\,\mathrm{mHz}$ for $L = 2.5\,\mathrm{Gm}$), each LISA TDI channel acts as a co-located planar quadrupole detector. Its sky response is strictly **parity-even** and terminates at $\ell \in \{0, 2, 4\}$: every odd $\ell$ and every $\ell > 4$ vanishes identically.
 
@@ -27,7 +27,7 @@ Two physical ingredients unlock odd $\ell$ and $\ell > 4$ when the long-waveleng
 
 ---
 
-## Page 2 — Exact Mathematical Setup & The Dictionary Back to LIGO Notation
+## 2. Exact Mathematical Setup & The Dictionary Back to LIGO Notation
 
 ### 1. Definitions (Every Symbol Explicitly)
 
@@ -64,7 +64,7 @@ In addition, LIGO pairs are physically separate sites with uncorrelated noise, a
 
 ---
 
-## Page 3 — The Frequency Catch-22: Geometry vs. Physical SNR Across $(\ell, \lvert m \rvert)$ and $f$
+## 3. The Frequency Catch-22: Geometry vs. Physical SNR Across $(\ell, \lvert m \rvert)$ and $f$
 
 Practical LISA observations face a sharp **frequency Catch-22**: the **geometry** becomes well-conditioned at high frequency ($f \gtrsim 25\,\mathrm{mHz}$), while the **astrophysical signal-to-noise** lives at low frequency ($f \sim 3\,\mathrm{mHz}$).
 
@@ -107,7 +107,7 @@ All numbers below are for $L = 4$ after marginalizing all other modes through $L
 
 ---
 
-## Page 4 — Crossing the $\ell = 4$ Cliff: Full $\ell = 1 \dots 13$ Sensitivity & Single-Mode vs. Joint Inversion
+## 4. Crossing the $\ell = 4$ Cliff: Full $\ell = 1 \dots 13$ Sensitivity & Single-Mode vs. Joint Inversion
 
 ### 1. Per-$\ell$ Sensitivity Through $\ell = 13$ (Max over $m$, $h = 0$)
 
@@ -153,7 +153,7 @@ Up through $L_{\max} = 12$, `sv_min` shrinks steeply but stays strictly positive
 
 ---
 
-## Page 5 — Why Exactly $\ell = 13$? The Three Symmetries and the $7 \times 8$ Odd Collision
+## 5. Why Exactly $\ell = 13$? The Three Symmetries and the $7 \times 8$ Odd Collision
 
 ### 1. Three Exact Symmetries of an Equilateral Triangle
 
@@ -189,7 +189,7 @@ Assuming a common spectral shape across frequency, stacking `45 + 85 mHz` builds
 
 ---
 
-## Page 6 — Appendix: Honest Scope, Physical Limitations, and Companion Results
+## 6. Appendix: Honest Scope, Physical Limitations, and Companion Results
 
 ### A. Why This Is an Identifiability Boundary, Not an Operational LISA Map-Maker
 
