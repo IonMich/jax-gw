@@ -1,0 +1,1338 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>What Can One LISA Cartwheel Actually See? Multipoles, Parity, Frequency, and the $\ell = 13$ Null - JAX GW</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-can-one-lisa-cartwheel-actually-see-multipoles-parity-frequency-and-the-ell-13-null" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="JAX GW" class="md-header__button md-logo" aria-label="JAX GW" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            JAX GW
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              What Can One LISA Cartwheel Actually See? Multipoles, Parity, Frequency, and the $\ell = 13$ Null
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ionmich/jax-gw" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ionmich/jax-gw
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="JAX GW" class="md-nav__button md-logo" aria-label="JAX GW" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    JAX GW
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ionmich/jax-gw" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ionmich/jax-gw
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orbits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detector Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detector Response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky Coordinates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-big-picture-why-ell-2-4-intuition-and-the-ell-13-theorem-both-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Big Picture: Why $\ell = 2, 4$ Intuition and the $\ell = 13$ Theorem Both Hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-mathematical-setup-the-dictionary-back-to-ligo-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Exact Mathematical Setup &amp; The Dictionary Back to LIGO Notation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact Mathematical Setup &amp; The Dictionary Back to LIGO Notation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-definitions-every-symbol-explicitly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Definitions (Every Symbol Explicitly)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-annual-harmonic-expansion-and-the-joint-linear-operator-mathcalm_lf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Annual Harmonic Expansion and the Joint Linear Operator $\mathcal{M}_L(f)$
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dictionary-back-to-ligo-notation-literature-lineage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dictionary Back to LIGO Notation &amp; Literature Lineage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-frequency-catch-22-geometry-vs-physical-snr-across-ell-lvert-m-rvert-and-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Frequency Catch-22: Geometry vs. Physical SNR Across $(\ell, \lvert m \rvert)$ and $f$
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The Frequency Catch-22: Geometry vs. Physical SNR Across $(\ell, \lvert m \rvert)$ and $f$">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#physical-marginal-snr-1sigma_ell-m-h-0-unit-sky-rms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Marginal SNR ($1/\sigma_{\ell m}$, $h = 0$, Unit Sky RMS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scale-free-geometric-sensitivity-reduced-h-0-no-spectrum-or-noise-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scale-Free Geometric Sensitivity (reduced, $h = 0$, No Spectrum or Noise Curve)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crossing-the-ell-4-cliff-full-ell-1-dots-13-sensitivity-single-mode-vs-joint-inversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Crossing the $\ell = 4$ Cliff: Full $\ell = 1 \dots 13$ Sensitivity &amp; Single-Mode vs. Joint Inversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Crossing the $\ell = 4$ Cliff: Full $\ell = 1 \dots 13$ Sensitivity &amp; Single-Mode vs. Joint Inversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-per-ell-sensitivity-through-ell-13-max-over-m-h-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Per-$\ell$ Sensitivity Through $\ell = 13$ (Max over $m$, $h = 0$)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-single-mode-sensitivity-vs-joint-inversion-sigma_min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Single-Mode Sensitivity vs. Joint Inversion ($\sigma_{\min}$)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-exactly-ell-13-the-three-symmetries-and-the-7-times-8-odd-collision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why Exactly $\ell = 13$? The Three Symmetries and the $7 \times 8$ Odd Collision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Why Exactly $\ell = 13$? The Three Symmetries and the $7 \times 8$ Odd Collision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-three-exact-symmetries-of-an-equilateral-triangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Three Exact Symmetries of an Equilateral Triangle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-solving-top-down-in-j-ell-lvert-m-rvert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Solving Top-Down in $J = \ell + \lvert m \rvert$
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-explicit-witness-at-85-mhz-and-how-two-frequencies-break-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Explicit Witness at 85 mHz and How Two Frequencies Break It
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-appendix-honest-scope-physical-limitations-and-companion-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Appendix: Honest Scope, Physical Limitations, and Companion Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Appendix: Honest Scope, Physical Limitations, and Companion Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-why-this-is-an-identifiability-boundary-not-an-operational-lisa-map-maker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Why This Is an Identifiability Boundary, Not an Operational LISA Map-Maker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-companion-dec-12-lisa-results-one-paragraph-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Companion Dec 12 LISA Results (One-Paragraph Map)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-master-summary-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Master Summary Table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="what-can-one-lisa-cartwheel-actually-see-multipoles-parity-frequency-and-the-ell-13-null">What Can One LISA Cartwheel Actually See? Multipoles, Parity, Frequency, and the $\ell = 13$ Null</h1>
+<p><strong>Provenance check up front:</strong> Every equation, rank certificate, singular value, and SNR figure below comes directly from <a href="../experiments/lisa-cartwheel-revised-20261212/README.md">README.md</a>, <a href="../experiments/lisa-cartwheel-revised-20261212/PROOF.md">PROOF.md</a>, <a href="../experiments/lisa-cartwheel-revised-20261212/model.py">model.py</a>, <a href="../experiments/lisa-cartwheel-revised-20261212/results/forecast.json">forecast.json</a>, <a href="../experiments/lisa-cartwheel-revised-20261212/results/precision.csv">precision.csv</a>, and <a href="../experiments/lisa-cartwheel-revised-20261212/results/witness.json">witness.json</a>, cross-checked against independent raw-TDI <code>audit_lisa.py</code> verification. Direct Python runs through $\ell = 13$ used <code>model.py</code> (<code>nt = 59</code>, constant stationary noise $h = 0$).</p>
+<p>Crucially, <strong>your low-frequency intuition (that LISA practically sees only $\ell = 2, 4$) and the $\ell \le 12$ / $\ell = 13$ theorem are both exact.</strong> There is no contradiction: <strong>noiseless algebraic rank</strong> and <strong>finite-SNR astrophysical sensitivity</strong> live at opposite ends of LISA's frequency band.</p>
+<hr />
+<h2 id="1-the-big-picture-why-ell-2-4-intuition-and-the-ell-13-theorem-both-hold">1. The Big Picture: Why $\ell = 2, 4$ Intuition and the $\ell = 13$ Theorem Both Hold</h2>
+<p>In the <strong>long-wavelength limit</strong> ($x = 2\pi f\tau \ll 1$, where $\tau = L/c \approx 8.34\,\mathrm{s}$ and transfer frequency $f_* = c/(2\pi L) \approx 19\,\mathrm{mHz}$ for $L = 2.5\,\mathrm{Gm}$), each LISA TDI channel acts as a co-located planar quadrupole detector. Its sky response is strictly <strong>parity-even</strong> and terminates at $\ell \in {0, 2, 4}$: every odd $\ell$ and every $\ell &gt; 4$ vanishes identically.</p>
+<p>Two physical ingredients unlock odd $\ell$ and $\ell &gt; 4$ when the long-wavelength approximation is dropped:</p>
+<ol>
+<li><strong>Finite-arm light-travel phase unlocks $\ell &gt; 4$:</strong> Once $x = 2\pi f\tau$ is non-negligible ($f \sim 10\text{–}85\,\mathrm{mHz}$), the propagation factor $e^{i\mathbf{k}\cdot\mathbf{r}}$ along each $2.5\,\mathrm{Gm}$ link introduces arbitrarily high powers of $\hat{\mathbf{k}}$, removing the $\ell = 4$ ceiling.</li>
+<li><strong>Imaginary cross-covariance unlocks odd $\ell$:</strong> Separate vertices have a nonzero baseline $\mathbf{b}<em>{ij}$, so cross-correlations $\langle X_i X_j^*\rangle$ carry $e^{i 2\pi f\,\hat{\mathbf{k}}\cdot\mathbf{b}</em>{ij}/c}$. Under sky inversion $\hat{\mathbf{k}} \mapsto -\hat{\mathbf{k}}$, $\cos$ is <strong>even</strong> ($\to \mathrm{Re}\,XY$ sees even $\ell$) while $i\sin$ is <strong>odd</strong> ($\to \mathrm{Im}\,XY$ sees odd $\ell$).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Regime (constant noise $h = 0$, monopole removed)</th>
+<th style="text-align: center;">Bandlimit $L$</th>
+<th style="text-align: center;">Non-monopole rank</th>
+<th style="text-align: left;">What Survives Algebraically</th>
+<th style="text-align: left;">Practical Finite-SNR Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Long-wavelength ($f = 0$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><strong><code>13 / 24</code></strong></td>
+<td style="text-align: left;">Only $\ell = 2$ ($m \ne 0$) and $\ell = 4$</td>
+<td style="text-align: left;">Exact match to $\ell = 2, 4$ intuition</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Real covariance only ($f = 10\,\mathrm{mHz}$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><strong><code>14 / 24</code></strong></td>
+<td style="text-align: left;">All even modes ($\ell = 2, 4$ incl. $(2,0)$)</td>
+<td style="text-align: left;">Every odd $\ell$ identically zero</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Full complex $XYZ$ (1 freq, $L \le 12$)</strong></td>
+<td style="text-align: center;">$12$</td>
+<td style="text-align: center;"><strong><code>168 / 168</code></strong></td>
+<td style="text-align: left;">All even and odd modes through $\ell = 12$</td>
+<td style="text-align: left;">Invertible noiselessly; cond $\ge 2.27\times 10^7$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Full complex $XYZ$ (1 freq, $L = 13$)</strong></td>
+<td style="text-align: center;">$13$</td>
+<td style="text-align: center;"><strong><code>194 / 195</code></strong></td>
+<td style="text-align: left;">1D exact null mixing 7 odd zonals + $(7,6)$</td>
+<td style="text-align: left;">Exact zero even with infinite SNR</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Full complex $XYZ$ (2 freqs, $L = 13$)</strong></td>
+<td style="text-align: center;">$13$</td>
+<td style="text-align: center;"><strong><code>195 / 195</code></strong></td>
+<td style="text-align: left;">Full rank for common spectral shape</td>
+<td style="text-align: left;">SNR distance still $\sim 5.93\times 10^{-6}$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One-sentence takeaway:</strong> Keeping finite-arm phases and $\mathrm{Im}\,XY$ makes the noiseless map-making matrix algebraically full-rank through $\ell = 12$ (breaking sharply at $\ell = 13$), yet for a binary-like $f^{-7/3}$ spectrum at realistic SNR, LISA still practically only sees $\ell = 2$ and $\ell = 4$.</p>
+<hr />
+<h2 id="2-exact-mathematical-setup-the-dictionary-back-to-ligo-notation">2. Exact Mathematical Setup &amp; The Dictionary Back to LIGO Notation</h2>
+<h3 id="1-definitions-every-symbol-explicitly">1. Definitions (Every Symbol Explicitly)</h3>
+<ul>
+<li><strong>Sky intensity $I(\hat{\mathbf{k}})$:</strong> Unpolarized GW background intensity as a function of unit propagation direction $\hat{\mathbf{k}} \in S^2$ in ecliptic coordinates, bandlimited at maximum multipole $L$:
+  $$I(\hat{\mathbf{k}}) = \sum_{\ell=0}^{L}\sum_{m=-\ell}^{\ell} a_{\ell m}\, S_{\ell m}(\hat{\mathbf{k}}), \qquad \mathbf{a} \in \mathbb{R}^{(L+1)^2},$$
+  where $S_{\ell m}$ are unit-RMS real spherical harmonics: $S_{\ell 0} = \sqrt{4\pi}\,Y_{\ell 0}$, $S_{\ell, +|m|} = \sqrt{8\pi}\,\mathrm{Re}\,Y_{\ell |m|}$, and $S_{\ell, -|m|} = \sqrt{8\pi}\,\mathrm{Im}\,Y_{\ell |m|}$.</li>
+<li><strong>Body-frame TDI covariance beam $K_{ij}(f, \hat{\mathbf{k}})$:</strong> For TDI channels $i, j \in {X, Y, Z}$ with complex polarization responses $H_i^P(f, \hat{\mathbf{k}})$ ($P \in {+, \times}$) evaluated in LISA's fixed equilateral triangle frame ($\tau = 2.5\times 10^9 / 299792458\,\mathrm{s}$):
+  $$K_{ij}(f, \hat{\mathbf{k}}) \equiv \frac{1}{2}\sum_{P \in {+, \times}} H_i^P(f, \hat{\mathbf{k}})\, H_j^P(f, \hat{\mathbf{k}})^*, \qquad B_{ij,\ell n}(f) \equiv \frac{1}{4\pi}\int_{S^2} K_{ij}(f, \hat{\mathbf{k}})\, Y_{\ell n}(\hat{\mathbf{k}})\, d\Omega.$$</li>
+<li><strong>Annual cartwheel orbit $R(\alpha)$:</strong> Parameterized by orbital phase $\alpha = 2\pi t / T_{\mathrm{yr}} \in [0, 2\pi)$, fixed inclination $\beta = \pi/3$, and initial roll $\gamma$ (set $\gamma = 0$ without changing singular values):
+  $$R(\alpha) = R_z(\alpha)\, R_y(\beta)\, R_z(\gamma - \alpha).$$</li>
+<li>*<em>Expected $3\times 3$ Hermitian covariance $C_{ij}(f, \alpha) = \mathbb{E}[X_i X_j^<em>]$:</em></em>
+  $$C_{ij}(f, \alpha) = N_{ij}(f) + S_h(f)\,\frac{1}{4\pi}\int_{S^2} K_{ij}!\big(f, R(\alpha)^{-1}\hat{\mathbf{k}}\big)\, I(\hat{\mathbf{k}})\, d\Omega,$$
+  where $N_{ij}(f)$ is an <strong>arbitrary unknown stationary Hermitian noise matrix</strong> (independent of $\alpha$) and $S_h(f) &gt; 0$ is the common spectral factor.</li>
+</ul>
+<h3 id="2-annual-harmonic-expansion-and-the-joint-linear-operator-mathcalm_lf">2. Annual Harmonic Expansion and the Joint Linear Operator $\mathcal{M}_L(f)$</h3>
+<p>Rotating sky harmonics into the spacecraft body frame uses the Wigner $D$-matrix identity $Y_{\ell m}(R(\alpha)\hat{\mathbf{k}}) = \sum_{n=-\ell}^{\ell} d^\ell_{mn}(\beta)\, e^{i(m-n)\alpha}\, Y_{\ell n}(\hat{\mathbf{k}})$. Taking the annual Fourier transform $C_{ij}^{(k)}(f) \equiv \frac{1}{2\pi}\int_0^{2\pi} C_{ij}(f, \alpha)\, e^{-ik\alpha}\, d\alpha$ for $k \in {-2L, \dots, 2L}$ turns the integral into a finite sum:</p>
+<p>$$C_{ij}^{(k)}(f) = N_{ij}(f)\,\delta_{k,0} + S_h(f)\sum_{\ell=0}^{L}\sum_{\substack{m,n:\; m-n=k \ |m|,|n|\le\ell}} d^\ell_{mn}(\beta)\, B_{ij,\ell n}(f)\, a_{\ell m}^{\mathbb{C}},$$</p>
+<p>where $a_{\ell m}^{\mathbb{C}}$ are the complex-basis sky coefficients linearly equivalent to $\mathbf{a}$. Removing the DC harmonic $k = 0$ (which eliminates both $N_{ij}(f)$ and the $\ell = 0$ monopole; for annual drift $h = 1$, remove $|k| \le 1$) and packing the 9 real coordinates of each Hermitian matrix ($XX, YY, ZZ$, $\sqrt{2}\,\mathrm{Re}\,XY, YZ, ZX$, and $\sqrt{2}\,\mathrm{Im}\,XY, YZ, ZX$) across all kept $k$ defines the <strong>joint design matrix</strong> $\mathcal{M}_L(f)$:</p>
+<p>$$\mathbf{d}(f) = \mathcal{M}<em>L(f)\,\mathbf{a}</em>{1:L}, \qquad \mathbf{a}_{1:L} \in \mathbb{R}^{(L+1)^2 - 1}.$$</p>
+<h3 id="3-dictionary-back-to-ligo-notation-literature-lineage">3. Dictionary Back to LIGO Notation &amp; Literature Lineage</h3>
+<p><strong>Why you rarely see this notation in LIGO papers:</strong> the body-frame moment $B_{ij,\ell n}(f)$ <strong>is literally the overlap reduction function $\gamma_{ij,\ell n}(f)$</strong> in the detector's rest frame. LIGO simply undergoes pure Earth rotation $R_z(\omega_\oplus t)$ with zero tilt ($\beta = 0$) and no counter-rotation, so $d^\ell_{mn}(0) = \delta_{mn}$ collapses the entire sum to a single exponential:</p>
+<p>$$\boxed{\sum_{n=-\ell}^{\ell} d^\ell_{mn}(\beta)\, e^{i(m-n)\alpha}\, B_{ij,\ell n}(f) \;\xrightarrow{\;\text{LIGO (pure } R_z)\;}\; e^{im\omega_\oplus t}\,\gamma_{ij,\ell m}(f).}$$</p>
+<p>In addition, LIGO pairs are physically separate sites with uncorrelated noise, avoiding the shared-link $3\times 3$ Hermitian noise matrix $N_{ij}(f)$. This Wigner-$d$ / covariance-harmonic formalism dates back ~20 years before LIGO's modern radiometer papers:
+- <strong>Foundations (2001–2006):</strong> Cornish (2001, <a href="https://arxiv.org/abs/astro-ph/0105374">astro-ph/0105374</a>); Seto (2004, <a href="https://arxiv.org/abs/gr-qc/0403014">gr-qc/0403014</a>) &amp; Seto &amp; Cooray (2004, <a href="https://arxiv.org/abs/astro-ph/0403259">astro-ph/0403259</a>); <strong>Kudoh &amp; Taruya (2005, <a href="https://arxiv.org/abs/gr-qc/0411017">gr-qc/0411017</a>)</strong>, <strong>Taruya &amp; Kudoh (2005, <a href="https://arxiv.org/abs/gr-qc/0507114">gr-qc/0507114</a>)</strong>, and <strong>Taruya (2006, <a href="https://arxiv.org/abs/gr-qc/0607080">gr-qc/0607080</a>)</strong> (establishing parity, $\mathrm{Im}\,AE/AT/ET$, $(2,0)$ degeneracy, and SVD inversion).
+- <strong>Modern LISA TDI:</strong> Contaldi et al. (2020, <a href="https://arxiv.org/abs/2006.03313">2006.03313</a>) and <strong>Bartolo et al. (2022, <a href="https://arxiv.org/abs/2201.08782">2201.08782</a>, LISA Cosmology WG, §§3–4 &amp; App. A)</strong>. The Dec 12 note adds the exact noiseless rank theorem against <em>arbitrary</em> stationary Hermitian $N_{ij}(f)$ and the sharp $\ell = 13$ null.</p>
+<hr />
+<h2 id="3-the-frequency-catch-22-geometry-vs-physical-snr-across-ell-lvert-m-rvert-and-f">3. The Frequency Catch-22: Geometry vs. Physical SNR Across $(\ell, \lvert m \rvert)$ and $f$</h2>
+<p>Practical LISA observations face a sharp <strong>frequency Catch-22</strong>: the <strong>geometry</strong> becomes well-conditioned at high frequency ($f \gtrsim 25\,\mathrm{mHz}$), while the <strong>astrophysical signal-to-noise</strong> lives at low frequency ($f \sim 3\,\mathrm{mHz}$).</p>
+<p>All numbers below are for $L = 4$ after marginalizing all other modes through $L = 4$ and unknown constant noise ($h = 0$):
+- <strong><code>integrated</code> (Physical SNR per unit sky RMS, $1/\sigma_{\ell m}$):</strong> 1 Julian year, <code>0.4 mHz</code> bandwidth, compact-binary-like strain PSD $S_h(f) = 10^{-40}(f/3\,\mathrm{mHz})^{-7/3}\,\mathrm{Hz}^{-1}$, and LISA noise (<code>15 pm</code> optical + <code>3 fm s⁻²</code> test-mass per $\sqrt{\mathrm{Hz}}$).
+- <strong><code>reduced</code> (Pure geometry):</strong> strips out $S_h(f)$ and detector noise so only the finite-arm beam ($x = 2\pi f\tau \approx 0.16, 0.52, 1.31, 2.36$ at <code>3, 10, 25, 45 mHz</code>) remains.</p>
+<h3 id="physical-marginal-snr-1sigma_ell-m-h-0-unit-sky-rms">Physical Marginal SNR ($1/\sigma_{\ell m}$, $h = 0$, Unit Sky RMS)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode $(\ell, \lvert m \rvert)$</th>
+<th style="text-align: center;">Low-$x$ scaling</th>
+<th style="text-align: right;"><strong>3 mHz</strong></th>
+<th style="text-align: right;"><strong>10 mHz</strong></th>
+<th style="text-align: right;"><strong>25 mHz</strong></th>
+<th style="text-align: right;"><strong>45 mHz</strong></th>
+<th style="text-align: right;"><strong>Split</strong> <em>(4 bands)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>(2,1)</code></strong></td>
+<td style="text-align: center;">$O(1)$</td>
+<td style="text-align: right;"><strong>7.60</strong></td>
+<td style="text-align: right;"><strong>1.20</strong></td>
+<td style="text-align: right;">0.105</td>
+<td style="text-align: right;">0.0057</td>
+<td style="text-align: right;"><strong>3.86</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(2,2)</code></strong></td>
+<td style="text-align: center;">$O(1)$</td>
+<td style="text-align: right;"><strong>6.60</strong></td>
+<td style="text-align: right;"><strong>1.05</strong></td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.0047</td>
+<td style="text-align: right;"><strong>3.35</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(4,0)</code>–<code>(4,3)</code></strong></td>
+<td style="text-align: center;">$O(1)$</td>
+<td style="text-align: right;"><strong>1.32–1.78</strong></td>
+<td style="text-align: right;">0.21–0.28</td>
+<td style="text-align: right;">0.018–0.023</td>
+<td style="text-align: right;">0.0019–0.0029</td>
+<td style="text-align: right;">0.67–0.90</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(3,0)</code>–<code>(3,2)</code></strong></td>
+<td style="text-align: center;">$O(x)$</td>
+<td style="text-align: right;">0.17–0.20</td>
+<td style="text-align: right;">0.09–0.11</td>
+<td style="text-align: right;">0.021–0.025</td>
+<td style="text-align: right;">0.0039–0.0049</td>
+<td style="text-align: right;">0.10–0.12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(4,4)</code></strong></td>
+<td style="text-align: center;">$O(1)$ <em>(small)</em></td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">0.0016</td>
+<td style="text-align: right;">0.082</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(1,0)</code></strong> <em>(axial dipole)</em></td>
+<td style="text-align: center;">$O(x^3)$</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">0.016</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(2,0)</code></strong> <em>(axial quad)</em></td>
+<td style="text-align: center;">$O(x^2)$</td>
+<td style="text-align: right;">0.0093</td>
+<td style="text-align: right;">0.016</td>
+<td style="text-align: right;">0.0092</td>
+<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">0.011</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(3,3)</code></strong></td>
+<td style="text-align: center;">$O(x^3)$</td>
+<td style="text-align: right;">0.0092</td>
+<td style="text-align: right;">0.0094</td>
+<td style="text-align: right;">0.0056</td>
+<td style="text-align: right;">0.0021</td>
+<td style="text-align: right;">0.0072</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(1,1)</code></strong> <em>(eq. dipole)</em></td>
+<td style="text-align: center;">$O(x^3)$</td>
+<td style="text-align: right;">0.0053</td>
+<td style="text-align: right;">0.0062</td>
+<td style="text-align: right;">0.0036</td>
+<td style="text-align: right;">0.0013</td>
+<td style="text-align: right;">0.0045</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Eigen-directions &gt; 1</em></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;"><strong>11 / 24</strong></td>
+<td style="text-align: right;"><strong>4 / 24</strong></td>
+<td style="text-align: right;"><strong>0 / 24</strong></td>
+<td style="text-align: right;"><strong>0 / 24</strong></td>
+<td style="text-align: right;"><strong>4 / 24</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="scale-free-geometric-sensitivity-reduced-h-0-no-spectrum-or-noise-curve">Scale-Free Geometric Sensitivity (<code>reduced</code>, $h = 0$, No Spectrum or Noise Curve)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode $(\ell, \lvert m \rvert)$</th>
+<th style="text-align: right;"><strong>3 mHz</strong></th>
+<th style="text-align: right;"><strong>10 mHz</strong></th>
+<th style="text-align: right;"><strong>25 mHz</strong></th>
+<th style="text-align: right;"><strong>45 mHz</strong></th>
+<th style="text-align: right;"><strong>Split</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>(2,1)</code></strong></td>
+<td style="text-align: right;"><strong>0.425</strong></td>
+<td style="text-align: right;"><strong>0.387</strong></td>
+<td style="text-align: right;"><strong>0.216</strong></td>
+<td style="text-align: right;">0.0281</td>
+<td style="text-align: right;"><strong>0.308</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(4,2)</code></strong></td>
+<td style="text-align: right;">0.0997</td>
+<td style="text-align: right;">0.0895</td>
+<td style="text-align: right;">0.0451</td>
+<td style="text-align: right;">0.0157</td>
+<td style="text-align: right;">0.0715</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(3,2)</code></strong></td>
+<td style="text-align: right;">0.0113</td>
+<td style="text-align: right;">0.0345</td>
+<td style="text-align: right;">0.0520</td>
+<td style="text-align: right;">0.0254</td>
+<td style="text-align: right;">0.0341</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(2,0)</code></strong></td>
+<td style="text-align: right;"><code>5.19e-4</code></td>
+<td style="text-align: right;">0.00525</td>
+<td style="text-align: right;">0.0189</td>
+<td style="text-align: right;">0.0107</td>
+<td style="text-align: right;">0.0114</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(1,0)</code></strong></td>
+<td style="text-align: right;"><code>5.97e-5</code></td>
+<td style="text-align: right;">0.00206</td>
+<td style="text-align: right;">0.0214</td>
+<td style="text-align: right;"><strong>0.0363</strong></td>
+<td style="text-align: right;">0.0214</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>(1,1)</code></strong></td>
+<td style="text-align: right;"><code>1.72e-5</code></td>
+<td style="text-align: right;"><code>5.95e-4</code></td>
+<td style="text-align: right;">0.00610</td>
+<td style="text-align: right;">0.00891</td>
+<td style="text-align: right;">0.0060</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Geometric cond. number</em></td>
+<td style="text-align: right;"><strong>24,825</strong></td>
+<td style="text-align: right;"><strong>656</strong></td>
+<td style="text-align: right;"><strong>36.5</strong></td>
+<td style="text-align: right;"><strong>4.32</strong></td>
+<td style="text-align: right;"><strong>51.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What jumps out:</strong>
+- <strong>At <code>3 mHz</code> (where LISA has SNR &gt; 1):</strong> Literally the <em>only</em> modes clearing SNR 1 are <strong><code>(2,1)</code> (<code>7.60</code>), <code>(2,2)</code> (<code>6.60</code>), and <code>(4,0)</code>–<code>(4,3)</code> (<code>1.32–1.78</code>)</strong>.
+- <strong>Why <code>(1,0)</code> and <code>(2,0)</code> peak at <code>10 mHz</code>:</strong> From <code>3 → 10 mHz</code>, their geometric $x^3$/$x^2$ growth briefly beats the $f^{-7/3}$ falloff, nudging <code>(1,0)</code> from <code>0.018 → 0.021</code> and <code>(2,0)</code> from <code>0.0093 → 0.016</code> — still <code>~50–100×</code> below <code>3 mHz</code> $\ell = 2$.
+- <strong>At <code>45 mHz</code> (best geometry):</strong> <code>cond = 4.32</code> and <code>(1,0)</code> even beats <code>(2,1)</code> geometrically (<code>0.0363</code> vs <code>0.0281</code>), yet $f^{-7/3}$ + optical noise collapses every physical SNR below <code>0.006</code>.
+- <strong>Annual noise drift ($h = 1$, 1 cycle/yr):</strong> Kills <code>(1,0)</code> identically and collapses <strong><code>(2,1)</code> from <code>7.60 → 0.0031</code></strong> (<code>~2,450×</code> drop!), <code>(3,2)</code> <code>0.20 → 0.023</code>, and <code>(4,3)</code> <code>1.66 → 0.27</code>, leaving <code>(2,2)</code> (<code>6.60</code>) and <code>(4,0)</code>–<code>(4,2)</code> (<code>1.32–1.78</code>) untouched.</p>
+<hr />
+<h2 id="4-crossing-the-ell-4-cliff-full-ell-1-dots-13-sensitivity-single-mode-vs-joint-inversion">4. Crossing the $\ell = 4$ Cliff: Full $\ell = 1 \dots 13$ Sensitivity &amp; Single-Mode vs. Joint Inversion</h2>
+<h3 id="1-per-ell-sensitivity-through-ell-13-max-over-m-h-0">1. Per-$\ell$ Sensitivity Through $\ell = 13$ (Max over $m$, $h = 0$)</h3>
+<p>To see all three transitions — $\ell = 2, 4$ dominance, the cliff past $\ell = 4$, and what happens up to $\ell = 13$ — compare the single-mode column norms $|\mathcal{M}<em>{13}(f)\,\mathbf{e}</em>{\ell m}|_2$ (taking the maximum over $m$ for each $\ell$):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">$\ell$</th>
+<th style="text-align: center;">Parity</th>
+<th style="text-align: right;">Geom <code>f = 0</code> <em>(LWL)</em></th>
+<th style="text-align: right;">Geom <code>3 mHz</code></th>
+<th style="text-align: right;">Geom <code>45 mHz</code></th>
+<th style="text-align: right;">Geom <code>85 mHz</code></th>
+<th style="text-align: right;">Phys <code>3 mHz</code></th>
+<th style="text-align: right;">Phys <code>10 mHz</code></th>
+<th style="text-align: right;">Phys <code>45 mHz</code></th>
+<th style="text-align: right;">Phys <code>85 mHz</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>1.5e-16</code>)</td>
+<td style="text-align: right;"><code>5.97e-5</code></td>
+<td style="text-align: right;"><code>3.70e-2</code></td>
+<td style="text-align: right;"><code>2.64e-2</code></td>
+<td style="text-align: right;"><code>1.83e-2</code></td>
+<td style="text-align: right;"><code>2.15e-2</code></td>
+<td style="text-align: right;"><code>4.87e-3</code></td>
+<td style="text-align: right;"><code>7.94e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: center;"><strong>even</strong></td>
+<td style="text-align: right;"><strong><code>4.31e-1</code></strong></td>
+<td style="text-align: right;"><strong><code>4.27e-1</code></strong></td>
+<td style="text-align: right;"><code>2.90e-2</code></td>
+<td style="text-align: right;"><code>3.51e-2</code></td>
+<td style="text-align: right;"><strong><code>7.66</code></strong></td>
+<td style="text-align: right;"><strong><code>1.21</code></strong></td>
+<td style="text-align: right;"><code>6.05e-3</code></td>
+<td style="text-align: right;"><code>1.14e-3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>2.2e-16</code>)</td>
+<td style="text-align: right;"><code>1.13e-2</code></td>
+<td style="text-align: right;"><code>2.54e-2</code></td>
+<td style="text-align: right;"><code>2.93e-2</code></td>
+<td style="text-align: right;"><code>2.03e-1</code></td>
+<td style="text-align: right;"><code>1.07e-1</code></td>
+<td style="text-align: right;"><code>4.92e-3</code></td>
+<td style="text-align: right;"><code>8.82e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: center;"><strong>even</strong></td>
+<td style="text-align: right;"><strong><code>1.01e-1</code></strong></td>
+<td style="text-align: right;"><strong><code>9.99e-2</code></strong></td>
+<td style="text-align: right;"><code>1.66e-2</code></td>
+<td style="text-align: right;"><code>2.09e-2</code></td>
+<td style="text-align: right;"><strong><code>1.79</code></strong></td>
+<td style="text-align: right;"><code>2.80e-1</code></td>
+<td style="text-align: right;"><code>2.93e-3</code></td>
+<td style="text-align: right;"><code>5.38e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>4.35e-4</code></td>
+<td style="text-align: right;"><code>7.23e-3</code></td>
+<td style="text-align: right;"><code>5.94e-3</code></td>
+<td style="text-align: right;"><strong><code>8.33e-3</code></strong></td>
+<td style="text-align: right;"><code>5.99e-3</code></td>
+<td style="text-align: right;"><code>9.59e-4</code></td>
+<td style="text-align: right;"><code>1.85e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: center;">even</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>2.03e-5</code></td>
+<td style="text-align: right;"><code>3.39e-3</code></td>
+<td style="text-align: right;"><code>6.32e-3</code></td>
+<td style="text-align: right;"><code>3.63e-4</code></td>
+<td style="text-align: right;"><code>6.46e-4</code></td>
+<td style="text-align: right;"><code>4.29e-4</code></td>
+<td style="text-align: right;"><code>2.01e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>7</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1.17e-7</code></td>
+<td style="text-align: right;"><code>7.59e-4</code></td>
+<td style="text-align: right;"><code>3.11e-3</code></td>
+<td style="text-align: right;"><code>2.14e-6</code></td>
+<td style="text-align: right;"><code>1.45e-5</code></td>
+<td style="text-align: right;"><code>1.01e-4</code></td>
+<td style="text-align: right;"><code>9.37e-5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: center;">even</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>2.92e-9</code></td>
+<td style="text-align: right;"><code>1.45e-4</code></td>
+<td style="text-align: right;"><code>1.09e-3</code></td>
+<td style="text-align: right;"><code>5.27e-8</code></td>
+<td style="text-align: right;"><code>1.07e-6</code></td>
+<td style="text-align: right;"><code>2.57e-5</code></td>
+<td style="text-align: right;"><code>3.50e-5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>9</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1.36e-11</code></td>
+<td style="text-align: right;"><code>1.95e-5</code></td>
+<td style="text-align: right;"><code>3.30e-4</code></td>
+<td style="text-align: right;"><code>2.45e-10</code></td>
+<td style="text-align: right;"><code>2.10e-8</code></td>
+<td style="text-align: right;"><code>3.70e-6</code></td>
+<td style="text-align: right;"><code>1.08e-5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: center;">even</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>7.93e-13</code></td>
+<td style="text-align: right;"><code>3.03e-6</code></td>
+<td style="text-align: right;"><code>9.69e-5</code></td>
+<td style="text-align: right;"><code>1.42e-11</code></td>
+<td style="text-align: right;"><code>3.10e-9</code></td>
+<td style="text-align: right;"><code>5.22e-7</code></td>
+<td style="text-align: right;"><code>3.34e-6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>11</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1.28e-15</code></td>
+<td style="text-align: right;"><code>3.60e-7</code></td>
+<td style="text-align: right;"><code>2.20e-5</code></td>
+<td style="text-align: right;"><code>4.31e-14</code></td>
+<td style="text-align: right;"><code>2.54e-11</code></td>
+<td style="text-align: right;"><code>5.56e-8</code></td>
+<td style="text-align: right;"><code>6.81e-7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: center;">even</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1.62e-15</code></td>
+<td style="text-align: right;"><code>5.40e-8</code></td>
+<td style="text-align: right;"><code>4.98e-6</code></td>
+<td style="text-align: right;"><code>7.54e-14</code></td>
+<td style="text-align: right;"><code>1.43e-12</code></td>
+<td style="text-align: right;"><code>7.82e-9</code></td>
+<td style="text-align: right;"><code>1.61e-7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: center;">odd</td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1.61e-16</code></td>
+<td style="text-align: right;"><code>5.16e-9</code></td>
+<td style="text-align: right;"><code>8.45e-7</code></td>
+<td style="text-align: right;"><code>5.34e-14</code></td>
+<td style="text-align: right;"><code>1.05e-14</code></td>
+<td style="text-align: right;"><code>7.03e-10</code></td>
+<td style="text-align: right;"><code>2.60e-8</code></td>
+</tr>
+</tbody>
+</table>
+<p>Crossing $\ell = 4 \to 5$ at <code>3 mHz</code> causes an immediate <strong><code>215×</code> cliff</strong> (<code>1.79 → 8.33e-3</code>), followed by <code>1–2</code> orders of magnitude loss per added multipole.</p>
+<h3 id="2-single-mode-sensitivity-vs-joint-inversion-sigma_min">2. Single-Mode Sensitivity vs. Joint Inversion ($\sigma_{\min}$)</h3>
+<p>Notice that in the table above, $\ell = 13$ is <strong>not</strong> zero by itself (<code>8.45e-7</code> at <code>85 mHz</code>). The $\ell = 13$ theorem is about the <strong>joint inversion</strong> of all $(L_{\max}+1)^2 - 1$ modes simultaneously at one frequency:</p>
+<ul>
+<li><strong>Single-mode sensitivity:</strong> fixes all other modes to zero and tests one column, $|\mathcal{M}<em>L(f)\,\mathbf{e}</em>{\ell m}|_2 &gt; 0$.</li>
+<li><strong>Joint inversion:</strong> tests whether $\mathcal{M}_L(f)$ is injective ($\ker\mathcal{M}<em>L(f) = {\mathbf{0}}$), i.e. whether <strong>no nonzero combination</strong> of modes cancels out simultaneously — measured by its smallest singular value:
+  $$\sigma</em>{\min}!\big(\mathcal{M}<em>L(f)\big) \equiv \min</em>{|\mathbf{v}|_2 = 1} |\mathcal{M}_L(f)\,\mathbf{v}|_2.$$</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Bandlimit $L_{\max}$</th>
+<th style="text-align: right;">Non-monopole modes</th>
+<th style="text-align: right;">Geom <code>sv_min</code> (<code>10 mHz</code>)</th>
+<th style="text-align: right;">Geom <code>sv_min</code> (<code>45 mHz</code>)</th>
+<th style="text-align: right;">Geom <code>sv_min</code> (<code>85 mHz</code>)</th>
+<th style="text-align: right;">Phys <code>sv_min</code> (<code>85 mHz</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>1–2</strong></td>
+<td style="text-align: right;">3–8</td>
+<td style="text-align: right;"><code>5.95e-4</code></td>
+<td style="text-align: right;"><code>1.07e-2</code></td>
+<td style="text-align: right;"><code>7.61e-3</code></td>
+<td style="text-align: right;"><code>2.29e-4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>3–4</strong></td>
+<td style="text-align: right;">15–24</td>
+<td style="text-align: right;"><code>5.95e-4</code></td>
+<td style="text-align: right;"><code>8.63e-3</code></td>
+<td style="text-align: right;"><code>2.80e-3</code></td>
+<td style="text-align: right;"><code>9.86e-5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>5–6</strong></td>
+<td style="text-align: right;">35–48</td>
+<td style="text-align: right;"><code>1.28e-4</code> / <code>4.04e-6</code></td>
+<td style="text-align: right;"><code>8.71e-4</code></td>
+<td style="text-align: right;"><code>6.48e-4</code></td>
+<td style="text-align: right;"><code>1.98e-5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>7–8</strong></td>
+<td style="text-align: right;">63–80</td>
+<td style="text-align: right;"><code>2.72e-8</code> / <code>1.54e-8</code></td>
+<td style="text-align: right;"><code>1.72e-5</code></td>
+<td style="text-align: right;"><code>6.44e-5</code></td>
+<td style="text-align: right;"><code>2.13e-6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>9–10</strong></td>
+<td style="text-align: right;">99–120</td>
+<td style="text-align: right;"><code>4.39e-13</code></td>
+<td style="text-align: right;"><code>1.34e-7</code></td>
+<td style="text-align: right;"><code>1.48e-6</code></td>
+<td style="text-align: right;"><code>4.48e-8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>11–12</strong></td>
+<td style="text-align: right;">143–168</td>
+<td style="text-align: right;"><code>1.33e-16</code> <em>(num. floor)</em></td>
+<td style="text-align: right;"><code>1.03e-10</code></td>
+<td style="text-align: right;"><strong><code>1.58e-9</code></strong></td>
+<td style="text-align: right;"><strong><code>4.75e-11</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>7.6e-18</code>)</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>8.2e-18</code>)</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>8.5e-18</code>)</td>
+<td style="text-align: right;"><strong><code>0</code></strong> (<code>2.7e-19</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Up through $L_{\max} = 12$, <code>sv_min</code> shrinks steeply but stays strictly positive (<code>1.58e-9</code> at <code>85 mHz</code>, <code>1.03e-10</code> at <code>45 mHz</code>). Right at <strong>$L_{\max} = 13$</strong>, it drops <strong>9 orders of magnitude straight to exact mathematical zero</strong> at every single frequency.</p>
+<hr />
+<h2 id="5-why-exactly-ell-13-the-three-symmetries-and-the-7-times-8-odd-collision">5. Why Exactly $\ell = 13$? The Three Symmetries and the $7 \times 8$ Odd Collision</h2>
+<h3 id="1-three-exact-symmetries-of-an-equilateral-triangle">1. Three Exact Symmetries of an Equilateral Triangle</h3>
+<p>Every body-frame moment $B_{ij,\ell n}(f)$ obeys three exact selection rules:</p>
+<ol>
+<li><strong>Planarity ($k_z \mapsto -k_z$):</strong> $B_{ij,\ell n} = 0$ whenever $\ell + n$ is odd, forcing $n \equiv \ell \pmod 2$.</li>
+<li><strong>Inversion ($\hat{\mathbf{k}} \mapsto -\hat{\mathbf{k}}$):</strong> <strong>Even $\ell$</strong> enters only the real symmetric covariance ($\mathrm{Re}\,C_{ij}$: $XX, YY, ZZ$ and $\mathrm{Re}\,XY, YZ, ZX$); <strong>odd $\ell$</strong> enters only the imaginary antisymmetric cross-covariance ($\mathrm{Im}\,XY, YZ, ZX$). <strong>All auto-spectra vanish identically for odd $\ell$.</strong> <em>(Verified numerically at $L = 4, 10\,\mathrm{mHz}$: real-only rank = <code>14</code>, max odd leakage <code>3.41e-17</code>; imag-only rank = <code>10</code>, max even leakage <code>2.48e-18</code>.)</em></li>
+<li><strong>3-fold cyclic symmetry ($2\pi/3$ rotation):</strong> Cycling $(X, Y, Z) \to (Y, Z, X)$ multiplies $B_{\cdot,\ell n}$ by $e^{2\pi i n/3}$, isolating a fixed residue $n \bmod 3$.</li>
+</ol>
+<h3 id="2-solving-top-down-in-j-ell-lvert-m-rvert">2. Solving Top-Down in $J = \ell + \lvert m \rvert$</h3>
+<p>Because $\lvert n \rvert \le \ell$, the highest annual harmonic produced by mode $(\ell, \lvert m \rvert)$ is $k = J \equiv \ell + \lvert m \rvert$ (attained uniquely at $n = -\ell$, $m = +\lvert m \rvert$). For two modes to collide at the same $k = m - n$, same parity ($\ell \bmod 2$), and same cyclic character ($n \bmod 3$), they must share $n \bmod 6$ — so their degrees must differ by a <strong>multiple of 6</strong>: $\ell_1 \equiv \ell_2 \pmod 6$.</p>
+<ul>
+<li><strong>$L \le 11$ (no collisions):</strong> Candidate degrees at $k = J$ lie in $[\lceil J/2\rceil, \min(J, L)]$, an interval of width at most $\lfloor L/2\rfloor \le 5 &lt; 6$. Solving downward from $J = 2L$ isolates every mode uniquely.</li>
+<li><strong>$L = 12$ (even collision resolved):</strong> The first collision pairs $\ell = 6$ ($m = 6$) with $\ell = 12$ ($m = 0$) at $J = 12$. Because even $\ell$ appears in <strong>two</strong> independent channels ($XX$ and $\mathrm{Re}\,XY$), you get 2 equations for 2 unknowns; <a href="../experiments/lisa-cartwheel-revised-20261212/PROOF.md">PROOF.md</a> gives the exact rational determinant $[t^{16}]\det[V_6, V_{12}] = -1061 / 128202902834131125000 \ne 0$.</li>
+<li><strong>$L = 13$ (exact $7 \times 8$ odd collision):</strong> The first odd collision pairs $(7, 6)$ with $(13, 0)$ at $J = 13$. Restrict to odd modes with $m \in {0, 6}$ (zonals + $\cos 6\phi$) and $\ell + m \le 13$:</li>
+<li><strong>8 unknowns:</strong> the 7 odd zonals $(1,0), (3,0), (5,0), (7,0), (9,0), (11,0), (13,0)$ <strong>plus</strong> $(7,6)$.</li>
+<li><strong>7 equations:</strong> every mode produces only odd annual harmonics $k \in {1, 3, 5, 7, 9, 11, 13}$. Auto-spectra vanish, cyclic symmetry locks $\mathrm{Im}\,YZ$ and $\mathrm{Im}\,ZX$ to $\mathrm{Im}\,XY$, and reflection $k_x \mapsto -k_x$ (swapping $X \leftrightarrow Y$) makes each Fourier coefficient of $\mathrm{Im}\,XY$ purely <strong>real</strong> — leaving <strong>1 real number per $k$</strong>, or <strong>7 equations total</strong>.</li>
+</ul>
+<p>Thus at every single frequency $f$, this closed block is a $7 \times 8$ real matrix:</p>
+<p>$$M_{\mathrm{odd},13}(f) = \big[\,\underbrace{Z(f)}<em>{7\times 7}\;\big|\;\underbrace{\mathbf{b}(f)}</em>{7\times 1}\,\big] \quad\Longrightarrow\quad \boxed{\mathbf{v}(f) = \begin{pmatrix} -Z(f)^{-1}\mathbf{b}(f) \ 1 \end{pmatrix} \in \ker \mathcal{M}_{13}(f).}$$</p>
+<p>More generally, for odd $K \le L$, the same construction yields a quadratically growing null space:</p>
+<p>$$\dim\ker_{\mathrm{odd}} \;\ge\; \sum_{1 \le s &lt; K/12} \frac{K + 1 - 12s}{2}.$$</p>
+<h3 id="3-explicit-witness-at-85-mhz-and-how-two-frequencies-break-it">3. Explicit Witness at <code>85 mHz</code> and How Two Frequencies Break It</h3>
+<p>Constructing $I_\pm = 1 \pm \sum_j v_j S_j$ from <a href="../experiments/lisa-cartwheel-revised-20261212/results/witness.json">witness.json</a> gives two strictly positive skies (both $\ge 0.20$) differing by <strong><code>20.1%</code></strong> (<code>0.2014</code>) RMS that match to <strong><code>3.09e-14</code></strong> relative Frobenius norm at <code>85 mHz</code> (<code>9.94e-15</code> after removing DC + annual drift). Because $\mathbf{v}(f)$ rotates with $x = 2\pi f\tau$, the same pair diverges to <code>4.80e-4</code> at <code>45 mHz</code> (<code>4.31e-5</code> at <code>93.7 mHz</code>).</p>
+<p>Assuming a common spectral shape across frequency, stacking <code>45 + 85 mHz</code> builds a $14 \times 8$ block of full column rank <code>8</code>, lifting <code>sv_min</code> from <strong><code>8.53e-18 → 2.12e-8</code></strong> (rank <strong><code>194 → 195</code></strong>, cond <code>1.54e6</code>). In general, $\lceil L/12\rceil$ generic resolved frequencies suffice for any finite bandlimit $L$.</p>
+<hr />
+<h2 id="6-appendix-honest-scope-physical-limitations-and-companion-results">6. Appendix: Honest Scope, Physical Limitations, and Companion Results</h2>
+<h3 id="a-why-this-is-an-identifiability-boundary-not-an-operational-lisa-map-maker">A. Why This Is an Identifiability Boundary, Not an Operational LISA Map-Maker</h3>
+<ol>
+<li><strong>Severe ill-conditioning even below $\ell = 13$:</strong> For $L = 12$ ($168$ non-monopole modes, reduced geometry), <code>cond = sv_max / sv_min</code> is <strong><code>2.94e15</code> at <code>10 mHz</code></strong> (<code>2.25e15</code> in the independent raw-TDI <code>audit_lisa.py</code> check), <strong><code>2.99e10</code> at <code>30 mHz</code></strong>, <strong><code>3.63e8</code> at <code>45 mHz</code></strong>, and <strong><code>2.27e7</code> at <code>85 mHz</code></strong>. Finite noise destroys invertibility far below $\ell = 12$.</li>
+<li><strong>Practical invisibility of the $\ell = 13$ pair:</strong> Resolving frequencies across <code>0.4 mHz</code> centered at <code>85 mHz</code> lifts the exact null mathematically, but gives a noise-weighted SNR distance of only <strong><code>2.48e-9</code></strong> (<code>5.93e-6</code> combining <code>0.2 mHz</code> each at <code>45</code> and <code>85 mHz</code>).</li>
+<li><strong>Idealized rigid-triangle geometry:</strong> The proof assumes frozen equal arms ($2.5\,\mathrm{Gm}$), 1st-gen TDI, no arm breathing, no data gaps, and no calibration errors. Adding just <strong><code>1%</code> unequal arms</strong> (<code>audit_lisa.py</code>) lifts the exact <code>85 mHz</code> null from <strong><code>7.18e-16 → 1.45e-5</code></strong> (<code>1.11e-3</code> relative residual) — confirming the exact null is an ideal-symmetry artifact, though the residual stays tiny.</li>
+<li><strong>Finite-cadence &amp; aliasing bound:</strong> Unaliased entrywise Fourier recovery requires $4L + 1$ equally spaced annual phases; separating parity/cyclic sectors first reduces this to $N_{\mathrm{sector}} = 1 + 2L + \max{6\lfloor L/3\rfloor, h}$ (<code>51</code> vs <code>53</code> at $L = 13, h = 1$). Fewer samples can alias catastrophically: at $L = 3, h = 1$ with 6 phases, changing initial roll from $\gamma = 0 \to \pi/6$ collapses the axial octupole column norm from <code>0.01286 → 9.19e-18</code>, dropping rank <code>14 → 13</code>.</li>
+</ol>
+<h3 id="b-companion-dec-12-lisa-results-one-paragraph-map">B. Companion Dec 12 LISA Results (One-Paragraph Map)</h3>
+<p>Two sibling studies complete the Dec 12 LISA identifiability picture: (1) for <strong>finite sums of unknown power laws</strong> across an open frequency band, boundary-delay residue proofs extend exact identifiability through <strong>$\ell \le 62$</strong> (still strictly idealized mathematically); and (2) for <strong>two LISA-like constellations</strong> measuring a <strong>Stokes $V$ circular-polarization monopole</strong> (<a href="../experiments/lisa-network-20261212/README.md">lisa-network-20261212</a>), allowing unknown correlated stationary cross-noise <strong>reverses</strong> the preferred tilt geometry — opposite-tilt wins <strong><code>2.05×</code></strong> in SNR with clean cross-blocks, whereas equal-tilt wins <strong><code>4.93×</code></strong> with unknown stationary cross-noise (because equal tilt keeps the target symmetry sector at zero time mean).</p>
+<h3 id="c-master-summary-table">C. Master Summary Table</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Regime / Test</th>
+<th style="text-align: center;">Bandlimit $L$</th>
+<th style="text-align: center;">Rank / Null</th>
+<th style="text-align: left;">Key Metric</th>
+<th style="text-align: left;">Practical Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Long-wavelength ($f = 0$, $h = 0$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><code>13 / 24</code></td>
+<td style="text-align: left;">Only $\ell = 2$ (<code>0.431</code>), $\ell = 4$ (<code>0.101</code>)</td>
+<td style="text-align: left;">Matches classic LWL picture</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>3 mHz</code> physical ($f^{-7/3}$, $h = 0$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><code>11 / 24</code> SNR &gt; 1</td>
+<td style="text-align: left;"><code>(2,1) = 7.60</code>, <code>(2,2) = 6.60</code>, <code>(4,m) = 1.32–1.78</code></td>
+<td style="text-align: left;">Only $\ell = 2, 4$ observable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>3 mHz</code> annual drift ($h = 1$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><code>(1,0)</code> killed</td>
+<td style="text-align: left;"><code>(2,1): 7.60 → 0.0031</code>; <code>(2,2) = 6.60</code></td>
+<td style="text-align: left;">Kills $m = 0$ dipole &amp; <code>2,450×</code> on <code>(2,1)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>45 mHz</code> physical ($f^{-7/3}$, $h = 0$)</strong></td>
+<td style="text-align: center;">$4$</td>
+<td style="text-align: center;"><code>0 / 24</code> SNR &gt; 1</td>
+<td style="text-align: left;">Best geom (<code>cond = 4.32</code>), max SNR <code>0.0057</code></td>
+<td style="text-align: left;">Spectrum + optical noise kill all modes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>10–85 mHz</code> 1-freq (<code>h = 0</code>)</strong></td>
+<td style="text-align: center;">$12$</td>
+<td style="text-align: center;"><strong><code>168 / 168</code></strong></td>
+<td style="text-align: left;"><code>cond = 2.94e15</code> (<code>10 mHz</code>) to <code>2.27e7</code> (<code>85 mHz</code>)</td>
+<td style="text-align: left;">Algebraically invertible; noise-killed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>85 mHz</code> 1-freq (<code>h = 0</code>)</strong></td>
+<td style="text-align: center;">$13$</td>
+<td style="text-align: center;"><strong><code>194 / 195</code></strong></td>
+<td style="text-align: left;"><code>sv_min = 8.53e-18</code>; <code>20.1%</code> pair at <code>3.09e-14</code></td>
+<td style="text-align: left;">Exact $7\times 8$ odd-sector null</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>45 + 85 mHz</code> 2-freq (<code>h = 0</code>)</strong></td>
+<td style="text-align: center;">$13$</td>
+<td style="text-align: center;"><strong><code>195 / 195</code></strong></td>
+<td style="text-align: left;"><code>sv_min = 2.12e-8</code>; SNR dist <code>5.93e-6</code></td>
+<td style="text-align: left;">Exact lift; physically unobservable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>1%</code> unequal arms (<code>85 mHz</code>)</strong></td>
+<td style="text-align: center;">$13$</td>
+<td style="text-align: center;">Null lifted</td>
+<td style="text-align: left;"><code>sv_min/sv_max: 7.18e-16 → 1.45e-5</code></td>
+<td style="text-align: left;">Ideal symmetry broken, tiny residual</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
